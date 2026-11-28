@@ -380,8 +380,8 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: 'public_transport' = 'stop_position' is not part of way} );
     },
     'ptv2.tag_undefined_for_route' => sub {
-        my $issues_string = gettext( q{The tag 'public_transport' (='%s') is not defined for 'route_master' and 'route' relations. Do you mean 'public_transport:version'='2'} );
-        $issues_string .= '%s?';
+        my $issues_string = gettext( q{The tag 'public_transport' (='%s') is not defined for 'route_master' and 'route' relations. Do you mean 'public_transport:version'='2'?} );
+        $issues_string .= '%s';
         return sprintf $issues_string, @_;
     },
     'ptv2.version_invalid' => sub {
