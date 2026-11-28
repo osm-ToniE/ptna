@@ -71,7 +71,13 @@ sub ReadStringsFromFile {
             if ( m/^\$(issues|notes)_string\s*=\s*(gettext\(\s*\")(.*)(\"\s*\)\s*;)/ ) {
                 $strings_to_statement{$3}->{$1} = $2 . $3 . $4;
                 printf STDERR "--> \$strings_to_statement{%s}->{%s} = %s\n", $2, $1, $strings_to_statement{$3}->{$1}    if ( $debug );
-            } elsif ( m/^\$(issues|notes)_string\s*=\s*(ngettext\(\s*\")(.*?)(\",\s*\".*\",\s*)(.*)(\s*\)\s*;)/ ) {
+            } elsif ( m/^my \$(issues|notes)_string\s*=\s*(gettext\(\s*q\{)(.*)(\}\s*\)\s*;)/ ) {
+                $strings_to_statement{$3}->{$1} = $2 . $3 . $4;
+                printf STDERR "--> \$strings_to_statement{%s}->{%s} = %s\n", $2, $1, $strings_to_statement{$3}->{$1}    if ( $debug );
+            } elsif ( m/^\$(issues|notes)_string\s*=\s*(ngettext\(\s*\")(.*?)(\},\s*\".*\",\s*)(.*)(\s*\)\s*;)/ ) {
+                $strings_to_statement{$3}->{$1} = $2 . $3 . $4 . '1 ' . $6;
+                printf STDERR "--> \$strings_to_statement{%s}->{%s} = %s\n", $3, $1, $strings_to_statement{$3}->{$1}    if ( $debug );
+            } elsif ( m/^my \$(issues|notes)_string\s*=\s*(ngettext\(\s*q\{})(.*?)(\},\s*q\{}.*\},\s*)(.*)(\s*\)\s*;)/ ) {
                 $strings_to_statement{$3}->{$1} = $2 . $3 . $4 . '1 ' . $6;
                 printf STDERR "--> \$strings_to_statement{%s}->{%s} = %s\n", $3, $1, $strings_to_statement{$3}->{$1}    if ( $debug );
             }
