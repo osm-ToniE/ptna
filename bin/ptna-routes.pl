@@ -33,7 +33,7 @@ use Ptna::Note;
 use Time::Local         qw ( timelocal );
 use Time::HiRes;
 use Encode;
-use URI::Escape         qw ( uri_unescape );
+use URI::Escape         qw ( uri_escape_utf8 uri_unescape );
 
 
 ####################################################################################################################
@@ -8768,7 +8768,7 @@ sub printRelationTemplate {
             }
 
             if ( $RELATIONS{$rel_id} && $RELATIONS{$rel_id}->{'show_relation'} ) {
-                my $langparam   = $opt_language? '&lang=' . uri_escape($opt_language) : '';
+                my $langparam   = $opt_language? '&lang=' . uri_escape_utf8($opt_language) : '';
                 my $show_url    = sprintf( "<a href=\"/relation.php?id=%d%s\" title=\"%s\">PTNA</a>", $rel_id, $langparam, html_escape(gettext("Show relation on special map")) );
                 $val .= sprintf( ", %s", $show_url );
             }
@@ -8885,7 +8885,7 @@ sub printRelationInjectData {
         printf STDERR ( "printRelationInjectData(%s, ...)\n", $relation_id )    if ( $debug );
         $link_title  = sprintf( "%s\n", gettext("Inject") );
         foreach my $kv ( @array_of_key_and_value ) {
-            $uri_params .= uri_escape($kv.'|');
+            $uri_params .= uri_escape_utf8($kv.'|');
             $kv =~ s/=/' = '/;
             $link_title .= sprintf( "- '%s'\n", $kv );
         }
@@ -8930,7 +8930,7 @@ sub printSketchLineTemplate {
     my $fg_colour         = ($text_colour ne '') ? GetColourFromString($text_colour) : GetForeGroundFromBackGround($bg_colour);
 
     if ( $bg_colour && $fg_colour && $coloured_sketchline ) {
-        $colour_string    = "&bg=" . uri_escape($bg_colour) . "&fg=". uri_escape($fg_colour);
+        $colour_string    = "&bg=" . uri_escape_utf8($bg_colour) . "&fg=". uri_escape_utf8($fg_colour);
         $pt_string        = "&r=1"                                        if ( $pt_type eq 'train' || $pt_type eq 'light_rail'     );
         $outer_span_begin = sprintf( "<span style=\"background-color: %s; border-style: solid; border-color: gray; border-width: 1px;\">&nbsp;", $bg_colour );
         $inner_span_begin = sprintf( "<span style=\"color: %s\">", $fg_colour );
@@ -8939,7 +8939,7 @@ sub printSketchLineTemplate {
     }
 
     if ( $network || $operator ) {
-        $a_begin = sprintf( "<a href=\"https://overpass-api.de/api/sketch-line?ref=%s&network=%s&operator=%s%s%s\" title=\"Sketch-Line\">", uri_escape($ref), uri_escape(decode('utf8',encode('utf8',$network))), uri_escape(decode('utf8',encode('utf8',$operator))), $colour_string, $pt_string );
+        $a_begin = sprintf( "<a href=\"https://overpass-api.de/api/sketch-line?ref=%s&network=%s&operator=%s%s%s\" title=\"Sketch-Line\">", uri_escape_utf8($ref), uri_escape_utf8($network), uri_escape_utf8($operator), $colour_string, $pt_string );
         $a_end   = '</a>';
     }
 
@@ -8997,17 +8997,6 @@ sub html_escape {
         #$text =~ s/Ü/&Uuml;/g;
         #$text =~ s/ü/&uuml;/g;
         #$text =~ s/ß/&szlig;/g;
-    }
-    return $text;
-}
-
-
-#############################################################################################
-
-sub uri_escape {
-    my $text = shift;
-    if ( $text ) {
-        $text =~ s/([ !"#\$%&'()*+,.\/:;<=>?@\[\\\]{|}-])/ sprintf "%%%0x", ord $1 /eg;
     }
     return $text;
 }
