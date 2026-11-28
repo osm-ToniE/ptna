@@ -21,8 +21,12 @@ check:
 	@ptna-check-strings.pl --file=../bin/ptna-routes.pl
 	@echo "From RoutesList.pm"
 	@ptna-check-strings.pl --file=../modules/RoutesList.pm
-	@echo "From PtnaSQLite.pm"
+	@echo "From GTFS::PtnaSQLite.pm"
 	@ptna-check-strings.pl --file=../modules/GTFS/PtnaSQLite.pm
+	@echo "From Ptna::Issue.pm"
+	@ptna-check-strings.pl --file=../modules/Ptna/Issue.pm
+	@echo "From Ptna::Note.pm"
+	@ptna-check-strings.pl --file=../modules/Ptna/Note.pm
 
 
 up update: $(TEMPLATE)
