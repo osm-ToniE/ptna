@@ -32,4 +32,5 @@ then
 else
     echo ""
     echo "Test ended with syntax errors in ptna-routes.pl"
+    exit 1
 fi
