@@ -126,7 +126,7 @@
                 <tr class="tableheaderrow"><th class="name" dir="auto">Name (name=)</th><th class="type" dir="auto">Type (type=)</th><th class="relation" dir="auto">Relation (id=)</th><th class="PTv" dir="auto">PTv</th><th class="issues" dir="auto">Errors</th><th class="notes" dir="auto">Notes</th></tr>
             </thead>
             <tbody>
-                <tr id="bus_11_21" data-info="???" data-ref="11/21" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=11%2f21&network=Network&operator=" title="Sketch-Line">11/21</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
+                <tr id="bus_11_21" data-info="???" data-ref="11/21" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=11%2F21&network=Network&operator=" title="Sketch-Line">11/21</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
                 <tr id="-112954" data-info="-112954" data-ref="11/21" class="line"><td class="name foreign" dir="auto">Bus RVO 11/LAVV 21: Stop 1 =&gt; Stop 4</td><td class="type foreign" dir="auto">route</td><td class="relation" dir="auto"><img src="/img/Relation.svg" alt="Relation" /> -112954</td><td class="PTv foreign" dir="auto">2</td><td class="issues" dir="auto"></td><td class="notes" dir="auto">'network' = '<span class="foreign" dir="auto">Network</span>'<br>'<span class="foreign" dir="auto">ref:LAVV</span>' = '<span class="foreign" dir="auto">21</span>'<br>'<span class="foreign" dir="auto">ref:RVO</span>' = '<span class="foreign" dir="auto">11</span>'</td></tr>
             </tbody>
         </table>
@@ -143,7 +143,7 @@
                 <tr class="tableheaderrow"><th class="name" dir="auto">Name (name=)</th><th class="type" dir="auto">Type (type=)</th><th class="relation" dir="auto">Relation (id=)</th><th class="PTv" dir="auto">PTv</th><th class="issues" dir="auto">Errors</th><th class="notes" dir="auto">Notes</th></tr>
             </thead>
             <tbody>
-                <tr id="bus_12_22" data-info="???" data-ref="12/22" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=12%2f22&network=Network&operator=" title="Sketch-Line">12/22</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
+                <tr id="bus_12_22" data-info="???" data-ref="12/22" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=12%2F22&network=Network&operator=" title="Sketch-Line">12/22</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
                 <tr id="-112952" data-info="-112952" data-ref="12/22" class="line"><td class="name foreign" dir="auto">Bus RVO 12/LAVV 22 (012,015,0134): Stop 1 =&gt; Stop 4</td><td class="type foreign" dir="auto">route</td><td class="relation" dir="auto"><img src="/img/Relation.svg" alt="Relation" /> -112952</td><td class="PTv foreign" dir="auto">2</td><td class="issues" dir="auto"></td><td class="notes" dir="auto">'network' = '<span class="foreign" dir="auto">Network</span>'<br>'<span class="foreign" dir="auto">ref:LAVV</span>' = '<span class="foreign" dir="auto">22</span>'<br>'<span class="foreign" dir="auto">ref:RVO</span>' = '<span class="foreign" dir="auto">12</span>'<br>'<span class="foreign" dir="auto">ref_trips</span>' = '<span class="foreign" dir="auto">012;015;0134</span>'</td></tr>
             </tbody>
         </table>
@@ -269,7 +269,7 @@
                 <tr class="tableheaderrow"><th class="name" dir="auto">Name (name=)</th><th class="type" dir="auto">Type (type=)</th><th class="relation" dir="auto">Relation (id=)</th><th class="PTv" dir="auto">PTv</th><th class="issues" dir="auto">Errors</th><th class="notes" dir="auto">Notes</th></tr>
             </thead>
             <tbody>
-                <tr id="bus_111_121" data-info="???" data-ref="111/121" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=111%2f121&network=Network&operator=" title="Sketch-Line">111/121</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
+                <tr id="bus_111_121" data-info="???" data-ref="111/121" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=111%2F121&network=Network&operator=" title="Sketch-Line">111/121</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
                 <tr id="-112953" data-info="-112953" data-ref="111/121" class="line"><td class="name foreign" dir="auto">Bus RVO 111/LAVV 121: Stop 1 =&gt; Stop 4</td><td class="type foreign" dir="auto">route</td><td class="relation" dir="auto"><img src="/img/Relation.svg" alt="Relation" /> -112953</td><td class="PTv foreign" dir="auto">2</td><td class="issues" dir="auto"></td><td class="notes" dir="auto">'network' = '<span class="foreign" dir="auto">Network</span>'<br>'<span class="foreign" dir="auto">ref:RVO</span>' = '<span class="foreign" dir="auto">111</span>'</td></tr>
             </tbody>
         </table>
@@ -286,7 +286,7 @@
                 <tr class="tableheaderrow"><th class="name" dir="auto">Name (name=)</th><th class="type" dir="auto">Type (type=)</th><th class="relation" dir="auto">Relation (id=)</th><th class="PTv" dir="auto">PTv</th><th class="issues" dir="auto">Errors</th><th class="notes" dir="auto">Notes</th></tr>
             </thead>
             <tbody>
-                <tr id="bus_112_122" data-info="???" data-ref="112/122" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=112%2f122&network=Network&operator=" title="Sketch-Line">112/122</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
+                <tr id="bus_112_122" data-info="???" data-ref="112/122" class="sketchline"><td class="sketch" dir="auto"><a href="https://overpass-api.de/api/sketch-line?ref=112%2F122&network=Network&operator=" title="Sketch-Line">112/122</a></td><td class="csvinfo" colspan="5" dir="auto"></td></tr>
                 <tr id="-112951" data-info="-112951" data-ref="112/122" class="line"><td class="name foreign" dir="auto">Bus RVO 112: Stop 1 =&gt; Stop 4</td><td class="type foreign" dir="auto">route</td><td class="relation" dir="auto"><img src="/img/Relation.svg" alt="Relation" /> -112951</td><td class="PTv foreign" dir="auto">2</td><td class="issues" dir="auto"></td><td class="notes" dir="auto">'network' = '<span class="foreign" dir="auto">Network</span>'<br>'<span class="foreign" dir="auto">ref:LAVV</span>' = '<span class="foreign" dir="auto">122</span>'<br>'<span class="foreign" dir="auto">ref:RVO</span>' = '<span class="foreign" dir="auto">112</span>'<br>PTv2 route: '<span class="foreign" dir="auto">122</span>' is not part of 'name' (derived from '<span class="foreign" dir="auto">ref:LAVV</span>' = '<span class="foreign" dir="auto">122</span>')</td></tr>
             </tbody>
         </table>
