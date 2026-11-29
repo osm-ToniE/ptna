@@ -30,6 +30,7 @@ use GTFS::PtnaSQLite    qw( setTimeZoneDate setPathToWork getRouteIdStatus getTr
 use Data::Dumper;
 use Ptna::Issue;
 use Ptna::Note;
+use Ptna::Html          qw( html_escape handle_foreign );
 use Time::Local         qw ( timelocal );
 use Time::HiRes;
 use Encode;
@@ -2517,7 +2518,7 @@ sub analyze_route_master_environment {
                                                      $route_master_network =~ m/;\Q$RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}\E;/          ) {
 
                                                     if ( $route_master_network =~ m/;\Q$RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}\E;/  ) {
-                                                        my $note = Ptna::Note->new( 'network.part_of_master_value', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}), handle_foreign($relation_ptr->{'tag'}->{'network'}), printRelationTemplate($member_ref->{'ref'}) );
+                                                        my $note = Ptna::Note->new( 'network.part_of_master_value', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}, $relation_ptr->{'tag'}->{'network'}, printRelationTemplate($member_ref->{'ref'}) );
                                                         push @{$relation_ptr->{'__notes__'}}, $note;
                                                     }
 
@@ -2530,22 +2531,22 @@ sub analyze_route_master_environment {
                                                             push @{$relation_ptr->{'__issues__'}}, $issue;
                                                         } else {
                                                             # 'ref' tag is valid (in the list) but 'operator' is set and differs
-                                                            my $issue = Ptna::Issue->new( 'route.operator_differs_master', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'operator'}), handle_foreign($relation_ptr->{'tag'}->{'operator'}), printRelationTemplate($member_ref->{'ref'}) );
+                                                            my $issue = Ptna::Issue->new( 'route.operator_differs_master', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'operator'}, $relation_ptr->{'tag'}->{'operator'}, printRelationTemplate($member_ref->{'ref'}) );
                                                             push @{$relation_ptr->{'__issues__'}}, $issue;
                                                         }
                                                     } elsif ( $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'operator'} ) {
                                                         # 'ref' tag is valid (in the list) but 'operator' is strange
-                                                        my $issue = Ptna::Issue->new( 'operator.irrelevant_value', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'operator'}), printRelationTemplate($member_ref->{'ref'}) );
+                                                        my $issue = Ptna::Issue->new( 'operator.irrelevant_value', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'operator'}, printRelationTemplate($member_ref->{'ref'}) );
                                                         push @{$relation_ptr->{'__issues__'}}, $issue;
                                                     }
                                                 } else {
                                                     # 'ref' tag is valid (in the list) but 'network' is set and differs
-                                                    my $issue = Ptna::Issue->new( 'route.network_differs_master', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}), handle_foreign($relation_ptr->{'tag'}->{'network'}), printRelationTemplate($member_ref->{'ref'}) );
+                                                    my $issue = Ptna::Issue->new( 'route.network_differs_master', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}, $relation_ptr->{'tag'}->{'network'}, printRelationTemplate($member_ref->{'ref'}) );
                                                     push @{$relation_ptr->{'__issues__'}}, $issue;
                                                 }
                                             } elsif ( $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'} ) {
                                                 # 'ref' tag is valid (in the list) but 'network' is strange
-                                                my $note = Ptna::Note->new( 'network.irrelevant_value', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}), printRelationTemplate($member_ref->{'ref'}) );
+                                                my $note = Ptna::Note->new( 'network.irrelevant_value', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'network'}, printRelationTemplate($member_ref->{'ref'}) );
                                                 push @{$relation_ptr->{'__notes__'}}, $note;
                                             }
                                             if ( $members_ref ne $masters_ref ) {
@@ -2566,13 +2567,13 @@ sub analyze_route_master_environment {
                                     }
                                 } else {
                                     # 'ref' tag is valid (in the list) but 'route' is set and differs from 'route_master'
-                                    my $issue = Ptna::Issue->new( 'route.type_differs_master', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'route_type_value'}), handle_foreign($relation_ptr->{'route_master_type_value'}), printRelationTemplate($member_ref->{'ref'}) );
+                                    my $issue = Ptna::Issue->new( 'route.type_differs_master', $RELATIONS{$member_ref->{'ref'}}->{'route_type_value'}, $relation_ptr->{'route_master_type_value'}, printRelationTemplate($member_ref->{'ref'}) );
                                     push @{$relation_ptr->{'__issues__'}}, $issue;
                                 }
                             } else {
                                 if ( $RELATIONS{$member_ref->{'ref'}}->{'route_type_value'} ) {
                                     # 'route' is strange
-                                    my $issue = Ptna::Issue->new( 'route.value_irrelevant', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'route_type_value'}), printRelationTemplate($member_ref->{'ref'}) );
+                                    my $issue = Ptna::Issue->new( 'route.value_irrelevant', $RELATIONS{$member_ref->{'ref'}}->{'route_type_value'}, printRelationTemplate($member_ref->{'ref'}) );
                                     push @{$relation_ptr->{'__issues__'}}, $issue;
                                 } else {
                                     # 'route' is not set
@@ -2582,7 +2583,7 @@ sub analyze_route_master_environment {
                             }
                         } else {
                             # 'type' is strange
-                            my $issue = Ptna::Issue->new( 'rel.type_not_route', handle_foreign($RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'type'}), printRelationTemplate($member_ref->{'ref'}) );
+                            my $issue = Ptna::Issue->new( 'rel.type_not_route', $RELATIONS{$member_ref->{'ref'}}->{'tag'}->{'type'}, printRelationTemplate($member_ref->{'ref'}) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         }
                     } else {
@@ -2732,10 +2733,10 @@ sub analyze_route_environment {
                 $route_master_network = ';' . $RELATIONS{$route_master_rel_id}->{'tag'}->{'network'} . ';';
 
                 if ( $route_master_network =~ m/;\Q$relation_ptr->{'tag'}->{'network'}\E;/  ) {
-                    my $note = Ptna::Note->new( 'network.part_of_master', handle_foreign($relation_ptr->{'tag'}->{'network'}), handle_foreign($RELATIONS{$route_master_rel_id}->{'tag'}->{'network'}), printRelationTemplate($route_master_rel_id) );
+                    my $note = Ptna::Note->new( 'network.part_of_master', $relation_ptr->{'tag'}->{'network'}, $RELATIONS{$route_master_rel_id}->{'tag'}->{'network'}, printRelationTemplate($route_master_rel_id) );
                     push @{$relation_ptr->{'__notes__'}}, $note;
                 } else {
-                    my $issue = Ptna::Issue->new( 'network.differs_from_master', handle_foreign($relation_ptr->{'tag'}->{'network'}), handle_foreign($RELATIONS{$route_master_rel_id}->{'tag'}->{'network'}), printRelationTemplate($route_master_rel_id) );
+                    my $issue = Ptna::Issue->new( 'network.differs_from_master', $relation_ptr->{'tag'}->{'network'}, $RELATIONS{$route_master_rel_id}->{'tag'}->{'network'}, printRelationTemplate($route_master_rel_id) );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                 }
             }
@@ -2744,7 +2745,7 @@ sub analyze_route_environment {
                 my $help_route_master_opeartor = ';' . $RELATIONS{$route_master_rel_id}->{'tag'}->{'operator'} . ';';
                 my $help_route_operator        = ';' . $relation_ptr->{'tag'}->{'operator'} . ';';
                 unless ( $help_route_master_opeartor =~ m/\Q$help_route_operator\E/ ) {
-                    my $issue = Ptna::Issue->new( 'operator.differs_from_master', handle_foreign($relation_ptr->{'tag'}->{'operator'}), handle_foreign($RELATIONS{$route_master_rel_id}->{'tag'}->{'operator'}), printRelationTemplate($route_master_rel_id) );
+                    my $issue = Ptna::Issue->new( 'operator.differs_from_master', $relation_ptr->{'tag'}->{'operator'}, $RELATIONS{$route_master_rel_id}->{'tag'}->{'operator'}, printRelationTemplate($route_master_rel_id) );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                 }
             }
@@ -2756,7 +2757,7 @@ sub analyze_route_environment {
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         }
                     } else {
-                        my $issue = Ptna::Issue->new( 'tag.set_but_not_on_master', , $colour_tag, handle_foreign($relation_ptr->{'tag'}->{$colour_tag}), $colour_tag, printRelationTemplate($route_master_rel_id) );
+                        my $issue = Ptna::Issue->new( 'tag.set_but_not_on_master', , $colour_tag, $relation_ptr->{'tag'}->{$colour_tag}, $colour_tag, printRelationTemplate($route_master_rel_id) );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     }
                 } else {
@@ -3004,14 +3005,14 @@ sub analyze_relation {
                         my $report = undef;
                         if ( $tag =~ m/^note$/i && $relation_ptr->{'tag'}->{$tag} =~ m|^https{0,1}://wiki.openstreetmap.org\S+\s*[;,_+#\.\-]*\s*(.*)| ) {
                             if ( $1 ) {
-                                $report = $class->new( 'note.tag_url', handle_foreign($tag), handle_foreign($1) );
+                                $report = $class->new( 'note.tag_url', $tag, $1 );
                             }
                         } elsif ( $tag =~ m/^note$/i && $relation_ptr->{'tag'}->{$tag} =~ m|^https{0,1}://ptna.openstreetmap.de\S+\s*[;,_+#\.\-]*\s*(.*)| ) {
                             if ( $1 ) {
-                                $report = $class->new( 'note.tag_url', handle_foreign($tag), handle_foreign($1) );
+                                $report = $class->new( 'note.tag_url', $tag, $1 );
                             }
                         } else {
-                            $report = $class->new( 'note.tag_value', handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                            $report = $class->new( 'note.tag_value', $tag, $relation_ptr->{'tag'}->{$tag} );
                         }
                         # the list of issues holds Ptna::Issue objects, the list of notes holds Ptna::Note objects
                         if ( $report ) {
@@ -3034,7 +3035,7 @@ sub analyze_relation {
                 push @{$relation_ptr->{'__issues__'}}, Ptna::Issue->new( 'name.not_set' );
                 foreach my $tag ( @relation_tags ) {
                     if ( $tag =~ m/^name:/ || $tag =~ m/_name$/ ) {
-                        push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                        push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', $tag, $relation_ptr->{'tag'}->{$tag} );
                     }
                 }
             }
@@ -3054,9 +3055,9 @@ sub analyze_relation {
                         $match = $1;
                         if ( $positive_notes ) {
                             if ( $network eq $match ) {
-                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', handle_foreign($match) );
+                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', $match );
                             } else {
-                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_similar', handle_foreign($match) );
+                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_similar', $match );
                             }
                         }
                         $we_have_a_match++;
@@ -3069,9 +3070,9 @@ sub analyze_relation {
                         $match = $1;
                         if ( $positive_notes ) {
                             if ( $network eq $match ) {
-                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', handle_foreign($match) );
+                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', $match );
                             } else {
-                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_similar', handle_foreign($match) );
+                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_similar', $match );
                             }
                         }
                         $we_have_a_match++;
@@ -3079,10 +3080,10 @@ sub analyze_relation {
                 }
             }
             if ( $we_have_a_match == 0 && ($network_long_regex || $network_short_regex) ) {
-                my $note = Ptna::Note->new( 'network.irrelevant_value', handle_foreign($network), printRelationTemplate($relation_id) );
+                my $note = Ptna::Note->new( 'network.irrelevant_value', $network, printRelationTemplate($relation_id) );
                 push @{$relation_ptr->{'__notes__'}}, $note;
                 if ( $positive_notes ) {
-                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', handle_foreign($network) );
+                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', $network );
                 }
             }
 
@@ -3099,12 +3100,12 @@ sub analyze_relation {
 
                 if ( $match_long ) {
                     if ( $match_long ne $expect_long_as ) {
-                        my $note = Ptna::Note->new( 'network.should_be_short', handle_foreign($match_long) );
+                        my $note = Ptna::Note->new( 'network.should_be_short', $match_long );
                         push @{$relation_ptr->{'__notes__'}}, $note;
                     }
                 } elsif ( $match_short ) {
                     if ( $match_short eq $expect_long_for ) {
-                        my $note = Ptna::Note->new( 'network.should_be_long', handle_foreign($match_short) );
+                        my $note = Ptna::Note->new( 'network.should_be_long', $match_short );
                         push @{$relation_ptr->{'__notes__'}}, $note;
                     }
                 }
@@ -3121,12 +3122,12 @@ sub analyze_relation {
 
                 if ( $match_short ) {
                     if ( $match_short ne $expect_short_as ) {
-                        my $note = Ptna::Note->new( 'network.should_be_long', handle_foreign($match_short) );
+                        my $note = Ptna::Note->new( 'network.should_be_long', $match_short );
                         push @{$relation_ptr->{'__notes__'}}, $note;
                     }
                 } elsif ( $match_long ) {
                     if ( $match_long eq $expect_short_for ) {
-                        my $note = Ptna::Note->new( 'network.should_be_short', handle_foreign($match_long) );
+                        my $note = Ptna::Note->new( 'network.should_be_short', $match_long );
                         push @{$relation_ptr->{'__notes__'}}, $note;
                     }
                 }
@@ -3143,7 +3144,7 @@ sub analyze_relation {
                         my $issue = Ptna::Issue->new( 'colour.missing_hash', $colour_tag, html_escape($relation_ptr->{'tag'}->{$colour_tag}) );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     } else {
-                        my $issue = Ptna::Issue->new( 'colour.unknown_value', $colour_tag, handle_foreign($relation_ptr->{'tag'}->{$colour_tag}) );
+                        my $issue = Ptna::Issue->new( 'colour.unknown_value', $colour_tag, $relation_ptr->{'tag'}->{$colour_tag} );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     }
                 }
@@ -3155,7 +3156,7 @@ sub analyze_relation {
             if ( !$network_long_regex && !$network_short_regex ) {
                 # we do not filter for any 'network' values, so let's print also the value of 'network'
                 if ( $relation_ptr->{'tag'}->{'network'} ) {
-                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', handle_foreign($relation_ptr->{'tag'}->{'network'}) );
+                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_equal', $relation_ptr->{'tag'}->{'network'} );
                 }
             }
 
@@ -3171,10 +3172,10 @@ sub analyze_relation {
                                     my $note = Ptna::Note->new( 'network.matches_long_form' );
                                     push @{$relation_ptr->{'__notes__'}}, $note;
                                 } else {
-                                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_long_equal', handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                                    push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.network_long_equal', $relation_ptr->{'tag'}->{$tag} );
                                 }
                             } else {
-                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                                push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', $tag, $relation_ptr->{'tag'}->{$tag} );
                             }
                         }
                     }
@@ -3192,7 +3193,7 @@ sub analyze_relation {
 #                                push( @{$relation_ptr->{'__notes__'}}, sprintf( $notes_string, handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag})) );
 #                            }
                             if ( $relation_ptr->{'tag'}->{$tag} =~ m/,/ ) {
-                                my $note = Ptna::Note->new( 'tag.comma_separator', handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                                my $note = Ptna::Note->new( 'tag.comma_separator', $tag, $relation_ptr->{'tag'}->{$tag} );
                                 push @{$relation_ptr->{'__notes__'}}, $note;
                             }
                         }
@@ -3206,7 +3207,7 @@ sub analyze_relation {
                 foreach my $tag ( @relation_tags ) {
                     if ( $tag =~ m/^\Q$special\E/i ) {
                         if ( defined($relation_ptr->{'tag'}->{$tag}) ) {
-                            push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                            push @{$relation_ptr->{'__notes__'}}, Ptna::Note->new( 'note.tag_value', $tag, $relation_ptr->{'tag'}->{$tag} );
                         }
                     }
                 }
@@ -3231,12 +3232,12 @@ sub analyze_relation {
                         my $first = $1;
                         my $third = $3;
                         if ( exists($deprecated_gtfs_terms{$first}) ) {
-                            my $issue = Ptna::Issue->new( 'gtfs.invalid_key', handle_foreign($gtfs_key), '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#General_rules" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                            my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#General_rules" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         } else {
                             if ( $third ) {
                                 if ( $first eq 'feed' ) {
-                                    my $issue = Ptna::Issue->new( 'gtfs.key_has_feed_suffix', handle_foreign($gtfs_key), '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                                    my $issue = Ptna::Issue->new( 'gtfs.key_has_feed_suffix', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
                                     push @{$relation_ptr->{'__issues__'}}, $issue;
                                 } else {
                                     if ( $third =~ m/^[A-Z][A-Z]-[a-zA-Z0-9_.-]+$/ ||
@@ -3244,7 +3245,7 @@ sub analyze_relation {
                                         $num_long_gtfs_keys++;
                                         $example_long_gtfs_key = $gtfs_key;
                                     } else {
-                                        my $issue = Ptna::Issue->new( 'gtfs.invalid_feed_code', handle_foreign($third), handle_foreign($gtfs_key), '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Step_2:_Document_the_feed" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                                        my $issue = Ptna::Issue->new( 'gtfs.invalid_feed_code', $third, $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Step_2:_Document_the_feed" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
                                         push @{$relation_ptr->{'__issues__'}}, $issue;
                                     }
                                 }
@@ -3266,26 +3267,26 @@ sub analyze_relation {
                             }
                             if ( !defined($relation_ptr->{'tag'}->{$key1}) &&
                                  !defined($relation_ptr->{'tag'}->{$key2})    ) {
-                                my $note = Ptna::Note->new( 'tag.missing_alternatives', $key0, handle_foreign($relation_ptr->{'tag'}->{'gtfs:shape_id'}), $key1, $key2 );
+                                my $note = Ptna::Note->new( 'tag.missing_alternatives', $key0, $relation_ptr->{'tag'}->{'gtfs:shape_id'}, $key1, $key2 );
                                 push @{$relation_ptr->{'__notes__'}}, $note;
                             }
                         }
                     } else {
-                        my $issue = Ptna::Issue->new( 'gtfs.invalid_key', handle_foreign($gtfs_key), '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                        my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     }
                 } else {
-                    my $issue = Ptna::Issue->new( 'gtfs.deprecated_key', handle_foreign($gtfs_key), '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                    my $issue = Ptna::Issue->new( 'gtfs.deprecated_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                 }
             }
             if ( $num_short_gtfs_keys && $num_long_gtfs_keys ) {
-                my $issue = Ptna::Issue->new( 'gtfs.mixed_feed_suffix', handle_foreign($example_long_gtfs_key), handle_foreign($example_short_gtfs_key) );
+                my $issue = Ptna::Issue->new( 'gtfs.mixed_feed_suffix', $example_long_gtfs_key, $example_short_gtfs_key );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             } else {
                 if ( $relation_ptr->{'gtfs_keys'}->{'gtfs:release_date'} ) {
                     if ( $num_short_gtfs_keys == 1 ) {
-                        my $issue = Ptna::Issue->new( 'gtfs.orphaned_key', 'gtfs:release_date', handle_foreign($relation_ptr->{'gtfs_keys'}->{'gtfs:release_date'}) );
+                        my $issue = Ptna::Issue->new( 'gtfs.orphaned_key', 'gtfs:release_date', $relation_ptr->{'gtfs_keys'}->{'gtfs:release_date'} );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     }
                 }
@@ -3293,16 +3294,16 @@ sub analyze_relation {
         }
 
         if ( $relation_ptr->{'tag'}->{'line'} ) {
-            my $note = Ptna::Note->new( 'tag.line_reserved', handle_foreign($relation_ptr->{'tag'}->{'line'}) );
+            my $note = Ptna::Note->new( 'tag.line_reserved', $relation_ptr->{'tag'}->{'line'} );
             push @{$relation_ptr->{'__notes__'}}, $note;
         }
 
         if ( $relation_ptr->{'tag'}->{'public_transport'} ) {
             if ( exists($relation_ptr->{'tag'}->{'public_transport:version'}) && $relation_ptr->{'tag'}->{'public_transport:version'} == '2') {
-                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', handle_foreign($relation_ptr->{'tag'}->{'public_transport'}), printRelationInjectData($relation_ptr->{'id'},('public_transport=')) );
+                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, printRelationInjectData($relation_ptr->{'id'},('public_transport=')) );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             } else {
-                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', handle_foreign($relation_ptr->{'tag'}->{'public_transport'}), printRelationInjectData($relation_ptr->{'id'},('public_transport=','public_transport:version=2')) );
+                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, printRelationInjectData($relation_ptr->{'id'},('public_transport=','public_transport:version=2')) );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             }
         }
@@ -6239,7 +6240,7 @@ sub CheckNameRefFromViaToPTV2 {
                             $number_of_ref_colon_tags++;
                             $ref_string = $relation_ptr->{'tag'}->{$tag};
                             if ( $ref_in_name_w_boundary !~ m|[ ;/]$ref_string[ ;/:]| ) {
-                                my $note = Ptna::Note->new( 'ptv2.name_lacks_value', handle_foreign($ref_string), handle_foreign($tag), handle_foreign($relation_ptr->{'tag'}->{$tag}) );
+                                my $note = Ptna::Note->new( 'ptv2.name_lacks_value', $ref_string, $tag, $relation_ptr->{'tag'}->{$tag} );
                                 push @{$relation_ptr->{'__notes__'}}, $note;
                                 $return_code++;
                             }
@@ -6256,12 +6257,12 @@ sub CheckNameRefFromViaToPTV2 {
                     if ( $from_in_name ne $from ) {
                         if ( $check_name_relaxed ) {
                             if ( !TagNameMatchesOtherName($from,$from_in_name) ) {
-                                my $note = Ptna::Note->new( 'ptv2.name_from_mismatch', handle_foreign($from_in_name), handle_foreign($from) );
+                                my $note = Ptna::Note->new( 'ptv2.name_from_mismatch', $from_in_name, $from );
                                 push @{$relation_ptr->{'__notes__'}}, $note;
                                 $return_code++;
                             }
                         } else {
-                            my $note = Ptna::Note->new( 'ptv2.name_from_differs', handle_foreign($from_in_name), handle_foreign($from) );
+                            my $note = Ptna::Note->new( 'ptv2.name_from_differs', $from_in_name, $from );
                             push @{$relation_ptr->{'__notes__'}}, $note;
                             $return_code++;
                         }
@@ -6276,12 +6277,12 @@ sub CheckNameRefFromViaToPTV2 {
                     if ( $to_in_name ne $to ) {
                         if ( $check_name_relaxed ) {
                             if ( !TagNameMatchesOtherName($to,$to_in_name) ) {
-                                my $note = Ptna::Note->new( 'ptv2.name_to_mismatch', handle_foreign($to_in_name), handle_foreign($to) );
+                                my $note = Ptna::Note->new( 'ptv2.name_to_mismatch', $to_in_name, $to );
                                 push @{$relation_ptr->{'__notes__'}}, $note;
                                 $return_code++;
                             }
                         } else {
-                            my $note = Ptna::Note->new( 'ptv2.name_to_differs', handle_foreign($to_in_name), handle_foreign($to) );
+                            my $note = Ptna::Note->new( 'ptv2.name_to_differs', $to_in_name, $to );
                             push @{$relation_ptr->{'__notes__'}}, $note;
                             $return_code++;
                         }
@@ -6302,12 +6303,12 @@ sub CheckNameRefFromViaToPTV2 {
                                     if ( $check_name_relaxed ) {
                                         #printf STDERR "check %d via = %s against %s\n", $index, $via_values[$index], $via_parts_in_name[$index];
                                         if ( !TagNameMatchesOtherName($via_values[$index],$via_parts_in_name[$index]) ) {
-                                            my $note = Ptna::Note->new( 'ptv2.via_part_mismatch', $index+1, handle_foreign($via_parts_in_name[$index]), $index+1, handle_foreign($via_values[$index]) );
+                                            my $note = Ptna::Note->new( 'ptv2.via_part_mismatch', $index+1, $via_parts_in_name[$index], $index+1, $via_values[$index] );
                                             push @{$relation_ptr->{'__notes__'}}, $note;
                                             $return_code++;
                                         }
                                     } else {
-                                        my $note = Ptna::Note->new( 'ptv2.via_part_differs', $index+1, handle_foreign($via_parts_in_name[$index]), $index+1, handle_foreign($via_values[$index]) );
+                                        my $note = Ptna::Note->new( 'ptv2.via_part_differs', $index+1, $via_parts_in_name[$index], $index+1, $via_values[$index] );
                                         push @{$relation_ptr->{'__notes__'}}, $note;
                                         $return_code++;
                                     }
@@ -6837,7 +6838,7 @@ sub CheckAccessOnWaysAndNodes {
                             $access_type = $1;
                             $tag_suffix  = $2;
                         }
-                        my $issue = Ptna::Issue->new( 'access.way_suspicious_lanes', $num_of_errors, handle_foreign( $access_restriction ), $transport_type_to_restriction_type{$access_type} ? $transport_type_to_restriction_type{$access_type} : $access_type, $tag_suffix, handle_foreign( $restriction ) );
+                        my $issue = Ptna::Issue->new( 'access.way_suspicious_lanes', $num_of_errors, $access_restriction, $transport_type_to_restriction_type{$access_type} ? $transport_type_to_restriction_type{$access_type} : $access_type, $tag_suffix, $restriction );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6849,7 +6850,7 @@ sub CheckAccessOnWaysAndNodes {
                         unless ( $relation_ptr->{'route_type_value'} eq 'bus'   &&
                                  $relation_ptr->{'tag'}->{'bus'}                &&
                                  $relation_ptr->{'tag'}->{'bus'}   eq 'school'     ) {
-                            my $issue = Ptna::Issue->new( 'access.way_school', $num_of_errors, handle_foreign( $1 ) );
+                            my $issue = Ptna::Issue->new( 'access.way_school', $num_of_errors, $1 );
                             if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                                 $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                                 push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6859,7 +6860,7 @@ sub CheckAccessOnWaysAndNodes {
                             }
                         }
                     } elsif ( $access_restriction =~ m/^'bus.*?'='(.*lane.*)'$/ ) {
-                        my $issue = Ptna::Issue->new( 'access.way_busway', $num_of_errors, handle_foreign( $access_restriction ), handle_foreign( $1 ) );
+                        my $issue = Ptna::Issue->new( 'access.way_busway', $num_of_errors, $access_restriction, $1 );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6872,9 +6873,9 @@ sub CheckAccessOnWaysAndNodes {
                         my $restriction = $2;
                         my $issue       = undef;
                         if ( $restriction eq 'no' ) {
-                            $issue = Ptna::Issue->new( 'access.way_psv_included', $num_of_errors, handle_foreign( $access_restriction ), $access_type );
+                            $issue = Ptna::Issue->new( 'access.way_psv_included', $num_of_errors, $access_restriction, $access_type );
                         } else {
-                            $issue = Ptna::Issue->new( 'access.way_designated', $num_of_errors, handle_foreign( $access_restriction ), $access_type, $access_type );
+                            $issue = Ptna::Issue->new( 'access.way_designated', $num_of_errors, $access_restriction, $access_type, $access_type );
                         }
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
@@ -6884,7 +6885,7 @@ sub CheckAccessOnWaysAndNodes {
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         }
                     } elsif ( $access_restriction =~ m/^'([^']+)'='(trolleybus|share_taxi|bus|coach|psv)'$/ ) {
-                        my $issue = Ptna::Issue->new( 'access.way_no_yes', $num_of_errors, handle_foreign( $access_restriction ), 'motor_vehicle', $transport_type_to_restriction_type{$2} ? $transport_type_to_restriction_type{$2} : $2 );
+                        my $issue = Ptna::Issue->new( 'access.way_no_yes', $num_of_errors, $access_restriction, 'motor_vehicle', $transport_type_to_restriction_type{$2} ? $transport_type_to_restriction_type{$2} : $2 );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6894,7 +6895,7 @@ sub CheckAccessOnWaysAndNodes {
                         }
                     } elsif ( $access_restriction =~ m/^'(trolleybus|share_taxi|coach)'=/ ) {
                         my $vehicle = $1;
-                        my $issue = Ptna::Issue->new( 'access.way_suspicious_psv', $num_of_errors, handle_foreign( $access_restriction ), $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
+                        my $issue = Ptna::Issue->new( 'access.way_suspicious_psv', $num_of_errors, $access_restriction, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6903,7 +6904,7 @@ sub CheckAccessOnWaysAndNodes {
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         }
                     } elsif ( $access_restriction =~ m/^\'construction\'=\'/ ) {
-                        my $note = Ptna::Note->new( 'route.suspicious_construction', $num_of_errors, handle_foreign( $access_restriction ) );
+                        my $note = Ptna::Note->new( 'route.suspicious_construction', $num_of_errors, $access_restriction );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $note->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                         } else {
@@ -6912,7 +6913,7 @@ sub CheckAccessOnWaysAndNodes {
                         push @{$relation_ptr->{'__notes__'}}, $note;
                     } else {
                         my $vehicle = $relation_ptr->{'route_type_value'};
-                        my $issue = Ptna::Issue->new( 'access.way_no_psv', $num_of_errors, handle_foreign( $access_restriction ), $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
+                        my $issue = Ptna::Issue->new( 'access.way_no_psv', $num_of_errors, $access_restriction, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
                         if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                             $issue->list_items( [ map { printWayTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6930,7 +6931,7 @@ sub CheckAccessOnWaysAndNodes {
                 foreach my $access_restriction ( sort(keys(%restricted_access_on_nodes)) ) {
                     @help_array     = sort(keys(%{$restricted_access_on_nodes{$access_restriction}}));
                     $num_of_errors  = scalar(@help_array);
-                    my $issue = Ptna::Issue->new( 'access.barrier', $num_of_errors, handle_foreign( $access_restriction ), $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
+                    my $issue = Ptna::Issue->new( 'access.barrier', $num_of_errors, $access_restriction, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
                     if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                         $issue->list_items( [ map { printNodeTemplate($_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -6949,9 +6950,9 @@ sub CheckAccessOnWaysAndNodes {
                     $num_of_errors  = scalar(@help_array);
                     my $issue       = undef;
                     if ( $access_restriction =~ m/school_bus/ ) {
-                        $issue = Ptna::Issue->new( 'access.platform_school_bus', $num_of_errors, handle_foreign( $access_restriction ) );
+                        $issue = Ptna::Issue->new( 'access.platform_school_bus', $num_of_errors, $access_restriction );
                     } else {
-                        $issue = Ptna::Issue->new( 'access.platform', $num_of_errors, handle_foreign( $access_restriction ), $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
+                        $issue = Ptna::Issue->new( 'access.platform', $num_of_errors, $access_restriction, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle, $transport_type_to_restriction_type{$vehicle} ? $transport_type_to_restriction_type{$vehicle} : $vehicle );
                     }
                     if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                         $issue->list_items( [ map { printXxxTemplate($restricted_access_on_platforms{$access_restriction}->{$_}->{'type'},$_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
@@ -6968,7 +6969,7 @@ sub CheckAccessOnWaysAndNodes {
                 foreach my $access_restriction ( sort(keys(%restricted_foot_access_on_platforms)) ) {
                     @help_array     = sort(keys(%{$restricted_foot_access_on_platforms{$access_restriction}}));
                     $num_of_errors  = scalar(@help_array);
-                    my $issue = Ptna::Issue->new( 'access.platform_foot', $num_of_errors, handle_foreign( $access_restriction ) );
+                    my $issue = Ptna::Issue->new( 'access.platform_foot', $num_of_errors, $access_restriction );
                     if ( $max_error && $max_error > 0 && $num_of_errors > $max_error ) {
                         $issue->list_items( [ map { printXxxTemplate($restricted_foot_access_on_platforms{$access_restriction}->{$_}->{'type'},$_,'name;ref'); } splice(@help_array,0,$max_error) ], ($num_of_errors-$max_error) );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
@@ -7081,7 +7082,7 @@ sub CheckRouteRefOnStops {
                                         ; # fine
                                     } else {
                                         $hint = ( $object_ref->{'tag'}->{'route_ref'} =~ m/,/ ) ? 1 : 0;
-                                        my $issue = Ptna::Issue->new( 'stop_ref.lacks_route_ref', handle_foreign($object_ref->{'tag'}->{'route_ref'}), handle_foreign($sub_ref), $hint );
+                                        my $issue = Ptna::Issue->new( 'stop_ref.lacks_route_ref', $object_ref->{'tag'}->{'route_ref'}, $sub_ref, $hint );
                                         my $key = $issue->key();
                                         $not_set_on{$key} //= { 'message' => $issue, 'objects' => {} };
                                         $not_set_on{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -7092,7 +7093,7 @@ sub CheckRouteRefOnStops {
 
                                             foreach my $sub_ref ( split( $ref_separator, $ref ) ) {
                                                 if ( $temp_stop_ref =~ m/;\Q$sub_ref\E;/ ) {
-                                                    my $note = Ptna::Note->new( 'stop_ref.represents_stop_add', handle_foreign($object_ref->{'tag'}->{'ref'}), handle_foreign($sub_ref) );
+                                                    my $note = Ptna::Note->new( 'stop_ref.represents_stop_add', $object_ref->{'tag'}->{'ref'}, $sub_ref );
                                                     my $key = $note->key();
                                                     $to_be_replaced{$key} //= { 'message' => $note, 'objects' => {} };
                                                     $to_be_replaced{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -7109,7 +7110,7 @@ sub CheckRouteRefOnStops {
 #                                        $separator_with_blank_on{sprintf($notes_string,handle_foreign($object_ref->{'tag'}->{'route_ref'}))}->{$member->{'ref'}} = $member->{'type'};
 #                                    }
                                     if ( $object_ref->{'tag'}->{'route_ref'} =~ m/,/ ) {
-                                        my $note = Ptna::Note->new( 'stop_ref.comma_separator', handle_foreign($object_ref->{'tag'}->{'route_ref'}) );
+                                        my $note = Ptna::Note->new( 'stop_ref.comma_separator', $object_ref->{'tag'}->{'route_ref'} );
                                         my $key = $note->key();
                                         $comma_as_separator{$key} //= { 'message' => $note, 'objects' => {} };
                                         $comma_as_separator{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -7118,7 +7119,7 @@ sub CheckRouteRefOnStops {
 
                                 foreach my $tag ( 'bus_lines', 'bus_routes', 'lines', 'routes', 'line' ) {
                                     if ( $object_ref->{'tag'}->{$tag} ) {
-                                        my $note = Ptna::Note->new( 'stop_ref.delete', $tag, handle_foreign($object_ref->{'tag'}->{$tag}), handle_foreign($object_ref->{'tag'}->{'route_ref'}) );
+                                        my $note = Ptna::Note->new( 'stop_ref.delete', $tag, $object_ref->{'tag'}->{$tag}, $object_ref->{'tag'}->{'route_ref'} );
                                         my $key = $note->key();
                                         $to_be_deleted{$key} //= { 'message' => $note, 'objects' => {} };
                                         $to_be_deleted{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -7138,7 +7139,7 @@ sub CheckRouteRefOnStops {
                                         }
                                         delete( $included_refs{'yes'} );
                                         $replace_by = join( ';', sort( { if ( $a =~ m/^[0-9]+$/ && $b =~ m/^[0-9]+$/ ) { $a <=> $b } else { $a cmp $b } } keys( %included_refs ) ) );
-                                        my $note = Ptna::Note->new( 'stop_ref.replace', $tag, handle_foreign($object_ref->{'tag'}->{$tag}), handle_foreign($replace_by) );
+                                        my $note = Ptna::Note->new( 'stop_ref.replace', $tag, $object_ref->{'tag'}->{$tag}, $replace_by );
                                         my $key = $note->key();
                                         $to_be_replaced{$key} //= { 'message' => $note, 'objects' => {} };
                                         $to_be_replaced{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -7150,7 +7151,7 @@ sub CheckRouteRefOnStops {
 
                                     foreach my $sub_ref ( split( $ref_separator, $ref ) ) {
                                         if ( $temp_stop_ref =~ m/;\Q$sub_ref\E;/ ) {
-                                            my $note = Ptna::Note->new( 'stop_ref.represents_stop_create', handle_foreign($object_ref->{'tag'}->{'ref'}), handle_foreign($sub_ref) );
+                                            my $note = Ptna::Note->new( 'stop_ref.represents_stop_create', $object_ref->{'tag'}->{'ref'}, $sub_ref );
                                             my $key = $note->key();
                                             $to_be_replaced{$key} //= { 'message' => $note, 'objects' => {} };
                                             $to_be_replaced{$key}->{'objects'}->{$member->{'ref'}} = $member->{'type'};
@@ -8982,28 +8983,6 @@ sub printAddIdLabelToLocalNavigation {
 
 #############################################################################################
 
-sub html_escape {
-    my $text = shift;
-    if ( $text ) {
-        $text =~ s/&/&amp;/g;
-        $text =~ s/</&lt;/g;
-        $text =~ s/>/&gt;/g;
-        $text =~ s/"/&quot;/g;
-        $text =~ s/'/&#039;/g;
-        #$text =~ s/Ä/&Auml;/g;
-        #$text =~ s/ä/&auml;/g;
-        #$text =~ s/Ö/&Ouml;/g;
-        #$text =~ s/ö/&ouml;/g;
-        #$text =~ s/Ü/&Uuml;/g;
-        #$text =~ s/ü/&uuml;/g;
-        #$text =~ s/ß/&szlig;/g;
-    }
-    return $text;
-}
-
-
-#############################################################################################
-
 sub ctrl_escape {
     my $text = shift;
     if ( $text ) {
@@ -9013,14 +8992,6 @@ sub ctrl_escape {
         $text =~ s/ /<blank>/g;
     }
     return html_escape($text);
-}
-
-
-#############################################################################################
-
-sub handle_foreign {
-    my $text = shift;
-    return '<span class="foreign" dir="auto">'.html_escape($text).'</span>';
 }
 
 
