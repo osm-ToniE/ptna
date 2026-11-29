@@ -2557,7 +2557,7 @@ sub analyze_route_master_environment {
                                             }
                                         } else {
                                             # 'ref' tag is set but is not valid, not in list
-                                            my $issue = Ptna::Issue->new( 'route.ref_mismatch', '<span class="foreign" dir="auto">'.$members_ref.'</span>', printRelationTemplate($member_ref->{'ref'}) );
+                                            my $issue = Ptna::Issue->new( 'route.ref_mismatch', $members_ref, printRelationTemplate($member_ref->{'ref'}) );
                                             push @{$relation_ptr->{'__issues__'}}, $issue;
                                         }
                                     } else {
@@ -3232,12 +3232,12 @@ sub analyze_relation {
                         my $first = $1;
                         my $third = $3;
                         if ( exists($deprecated_gtfs_terms{$first}) ) {
-                            my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#General_rules" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                            my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, 'General_rules' );
                             push @{$relation_ptr->{'__issues__'}}, $issue;
                         } else {
                             if ( $third ) {
                                 if ( $first eq 'feed' ) {
-                                    my $issue = Ptna::Issue->new( 'gtfs.key_has_feed_suffix', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                                    my $issue = Ptna::Issue->new( 'gtfs.key_has_feed_suffix', $gtfs_key );
                                     push @{$relation_ptr->{'__issues__'}}, $issue;
                                 } else {
                                     if ( $third =~ m/^[A-Z][A-Z]-[a-zA-Z0-9_.-]+$/ ||
@@ -3245,7 +3245,7 @@ sub analyze_relation {
                                         $num_long_gtfs_keys++;
                                         $example_long_gtfs_key = $gtfs_key;
                                     } else {
-                                        my $issue = Ptna::Issue->new( 'gtfs.invalid_feed_code', $third, $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Step_2:_Document_the_feed" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                                        my $issue = Ptna::Issue->new( 'gtfs.invalid_feed_code', $third, $gtfs_key );
                                         push @{$relation_ptr->{'__issues__'}}, $issue;
                                     }
                                 }
@@ -3272,11 +3272,11 @@ sub analyze_relation {
                             }
                         }
                     } else {
-                        my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                        my $issue = Ptna::Issue->new( 'gtfs.invalid_key', $gtfs_key, 'Tags' );
                         push @{$relation_ptr->{'__issues__'}}, $issue;
                     }
                 } else {
-                    my $issue = Ptna::Issue->new( 'gtfs.deprecated_key', $gtfs_key, '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>' );
+                    my $issue = Ptna::Issue->new( 'gtfs.deprecated_key', $gtfs_key );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                 }
             }

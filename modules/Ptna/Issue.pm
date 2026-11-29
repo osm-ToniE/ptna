@@ -130,21 +130,24 @@ my %TO_STRING = (
         return sprintf q{'%s' = '%s': %s}, $tag, $value, gettext( 'The date does not exist' );
     },
     'gtfs.deprecated_key' => sub {
-        my ( $gtfs_key, $hint ) = @_;
+        my ( $gtfs_key ) = @_;
         my $issues_string = gettext( q{Deprecated GTFS key '%s'. For valid key names, see the} );
         $issues_string .= ' %s';
+        my $hint = '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>';
         return sprintf $issues_string, handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.invalid_feed_code' => sub {
-        my ( $feed_code, $gtfs_key, $hint ) = @_;
+        my ( $feed_code, $gtfs_key ) = @_;
         my $issues_string = gettext( q{Invalid GTFS feed code ('%s') in GTFS key '%s'. For valid feed codes, see the} );
         $issues_string .= ' %s';
+        my $hint = '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Step_2:_Document_the_feed" title="OSM Wiki - GTFS tags">OSM Wiki</a>';
         return sprintf $issues_string, handle_foreign( $feed_code ), handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.invalid_key' => sub {
-        my ( $gtfs_key, $hint ) = @_;
+        my ( $gtfs_key, $wiki_anchor ) = @_;
         my $issues_string = gettext( q{Invalid GTFS key '%s'. For valid key names, see the} );
         $issues_string .= ' %s';
+        my $hint = sprintf '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#%s" title="OSM Wiki - GTFS tags">OSM Wiki</a>', $wiki_anchor;
         return sprintf $issues_string, handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.key_has_feed_suffix' => sub {
@@ -528,8 +531,9 @@ my %TO_STRING = (
         return sprintf $issues_string, @_;
     },
     'route.ref_mismatch' => sub {
+        my ( $members_ref, $relation_template ) = @_;
         my $issues_string = gettext( q{Route has not matching 'ref' = '%s': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $members_ref ), $relation_template;
     },
     'route.tag_not_set' => sub {
         my $issues_string = gettext( q{'route' tag is not set: %s} );
