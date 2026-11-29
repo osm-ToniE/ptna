@@ -12,7 +12,6 @@ Perl Modules
 - Geo::Parse::OSM
 - MediaWiki::API
 - GIS::Distance
-- Math::Units
 - Math::Polygon
 - URI::Escape
 - Algorithm::Diff

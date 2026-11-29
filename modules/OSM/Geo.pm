@@ -10,8 +10,9 @@ use OSM::Data     qw( %META %NODES %WAYS %RELATIONS );
 
 use GIS::Distance;
 use Math::Trig;
-use Math::Units;
 use Math::Polygon;
+
+use constant METERS_PER_FOOT => 0.3048;
 
 our @EXPORT_OK  = qw( Init PlatformToNodeDistance ConvertMetersToFeet isNodeInsidePolygon NumberOfPointsInsidePolygon Summary );
 
@@ -311,7 +312,7 @@ sub PointToSegmentDistance {
 
 sub ConvertMetersToFeet {
     my $meters = shift || 0;
-    return Math::Units::convert( $meters, 'm', 'ft' );
+    return $meters / METERS_PER_FOOT;
 }
 
 
