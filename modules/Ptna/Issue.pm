@@ -5,7 +5,7 @@ use warnings;
 
 use Locale::gettext qw();       # 'gettext()' and 'ngettext()' are overwritten in this file, so don't import them
 use Encode;
-use Ptna::Html qw( handle_foreign );
+use Ptna::Html qw( handle_foreign inject_data_link );
 
 
 #############################################################################################
@@ -371,19 +371,22 @@ my %TO_STRING = (
         return sprintf $issues_string, @args;
     },
     'ptv2.roundtrip_not_same_stops' => sub {
+        my ( $roundtrip, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = '%s' but the first and the last platform stops are not the same.} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $roundtrip, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.roundtrip_same_stops' => sub {
+        my ( $roundtrip, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = '%s' and the first and the last platform stops are the same.} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $roundtrip, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.roundtrip_yes_far' => sub {
+        my ( $metres, $feet, $actual_metres, $actual_feet, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = 'yes' but the first and the last platform stops are more than %d metres / %d feet apart (actual distance = %d metres / %d feet).} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $metres, $feet, $actual_metres, $actual_feet, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.start_not_near_first' => sub {
         my $issues_string = gettext( 'PTv2 route: the beginning of the route on the first way (%s) is not near the first platform stop (%s).' );
@@ -394,18 +397,19 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: 'public_transport' = 'stop_position' is not part of way} );
     },
     'ptv2.tag_undefined_for_route' => sub {
-        my ( $public_transport, $inject_data ) = @_;
+        my ( $public_transport, $relation_id, $is_ptv2 ) = @_;
         my $issues_string = gettext( q{The tag 'public_transport' (='%s') is not defined for 'route_master' and 'route' relations. Do you mean 'public_transport:version'='2'?} );
         $issues_string .= '%s';
-        return sprintf $issues_string, handle_foreign( $public_transport ), $inject_data;
+        my @tags = $is_ptv2 ? ( 'public_transport=' ) : ( 'public_transport=', 'public_transport:version=2' );
+        return sprintf $issues_string, handle_foreign( $public_transport ), inject_data_link( $relation_id, @tags );
     },
     'ptv2.version_invalid' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{'public_transport:version' is neither '1' nor '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{'public_transport:version' is neither '1' nor '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'ptv2.version_not_2' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{'public_transport:version' is not set to '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{'public_transport:version' is not set to '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'ptv2.way_after_last_stop' => sub {
         my $issues_string = gettext( 'PTv2 route: consider removing the last way of the route from the relation, it is a way after the last stop position: %s' );
@@ -483,8 +487,8 @@ my %TO_STRING = (
         return gettext( 'Multiple Routes but no Route-Master' );
     },
     'route.multiple_no_ptv2' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{Multiple Routes but 'public_transport:version' is not set to '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{Multiple Routes but 'public_transport:version' is not set to '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'route.multiple_not_in_master' => sub {
         return gettext( 'Multiple Routes but this Route is not a member of any Route-Master' );

@@ -2863,7 +2863,7 @@ sub analyze_route_environment {
             # 5. check for 'public_transport:version' being set to '2' if there is more than one route
 
             if ( !$relation_ptr->{'tag'}->{'public_transport:version'} || $relation_ptr->{'tag'}->{'public_transport:version'} ne '2' ) {
-                my $issue = Ptna::Issue->new( 'route.multiple_no_ptv2', printRelationInjectData($relation_ptr->{'id'},('public_transport:version=2')) );
+                my $issue = Ptna::Issue->new( 'route.multiple_no_ptv2', $relation_ptr->{'id'} );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             }
 
@@ -3300,10 +3300,10 @@ sub analyze_relation {
 
         if ( $relation_ptr->{'tag'}->{'public_transport'} ) {
             if ( exists($relation_ptr->{'tag'}->{'public_transport:version'}) && $relation_ptr->{'tag'}->{'public_transport:version'} == '2') {
-                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, printRelationInjectData($relation_ptr->{'id'},('public_transport=')) );
+                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, $relation_ptr->{'id'}, 1 );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             } else {
-                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, printRelationInjectData($relation_ptr->{'id'},('public_transport=','public_transport:version=2')) );
+                my $issue = Ptna::Issue->new( 'ptv2.tag_undefined_for_route', $relation_ptr->{'tag'}->{'public_transport'}, $relation_ptr->{'id'}, 0 );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             }
         }
@@ -3476,7 +3476,7 @@ sub analyze_route_master_relation {
     }
     if ( $relation_ptr->{'tag'}->{'public_transport:version'} ) {
         if ( $relation_ptr->{'tag'}->{'public_transport:version'} !~ m/^2$/ ) {
-            my $issue = Ptna::Issue->new( 'ptv2.version_not_2', printRelationInjectData($relation_ptr->{'id'},('public_transport:version=2')) );
+            my $issue = Ptna::Issue->new( 'ptv2.version_not_2', $relation_ptr->{'id'} );
             push @{$relation_ptr->{'__issues__'}}, $issue        if ( $check_version );
         } else {
             ; #push( @{$relation_ptr->{'__notes__'}}, sprintf("'public_transport:version' = '%s'",handle_foreign($relation_ptr->{'tag'}->{'public_transport:version'})) )    if ( $positive_notes );
@@ -3547,7 +3547,7 @@ sub analyze_route_relation {
         }
         if ( $relation_ptr->{'tag'}->{'public_transport:version'} ) {
             if ( $relation_ptr->{'tag'}->{'public_transport:version'} ne '1' ) {
-                my $issue = Ptna::Issue->new( 'ptv2.version_invalid', printRelationInjectData($relation_ptr->{'id'},('public_transport:version=2')) );
+                my $issue = Ptna::Issue->new( 'ptv2.version_invalid', $relation_ptr->{'id'} );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             } else {
                 #push( @{$relation_ptr->{'__notes__'}}, sprintf("'public_transport:version' = '%s'",handle_foreign($relation_ptr->{'tag'}->{'public_transport:version'})) )    if ( $positive_notes );
@@ -4628,22 +4628,22 @@ sub analyze_ptv2_route_relation {
             }
             if ( $first_platform_type eq $last_platform_type && $first_platform_id == $last_platform_id ) {
                 if ( !defined($relation_ptr->{'tag'}->{'roundtrip'}) ) {
-                    my $note = Ptna::Note->new( 'ptv2.roundtrip_unset_same_stops', 'yes', printRelationInjectData($relation_ptr->{'id'},('roundtrip=yes')) );
+                    my $note = Ptna::Note->new( 'ptv2.roundtrip_unset_same_stops', 'yes', $relation_ptr->{'id'} );
                     push @{$relation_ptr->{'__notes__'}}, $note;
                     $return_code++;
                 } elsif ( $relation_ptr->{'tag'}->{'roundtrip'} ne 'yes' ) {
-                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_same_stops', html_escape($relation_ptr->{'tag'}->{'roundtrip'}), 'yes', printRelationInjectData($relation_ptr->{'id'},('roundtrip=yes')) );
+                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_same_stops', html_escape($relation_ptr->{'tag'}->{'roundtrip'}), 'yes', $relation_ptr->{'id'} );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                     $return_code++;
                 }
             } elsif ( $roundtrip_distance > 0 && defined($relation_ptr->{'tag'}->{'roundtrip'}) && $relation_ptr->{'tag'}->{'roundtrip'} eq 'yes' ) {
                 my $distance = OSM::Geo::ObjectToObjectDistance( $first_platform_type, $first_platform_id, $last_platform_type, $last_platform_id );
                 if ( $distance < 0 ) {
-                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_not_same_stops', 'yes', 'no', printRelationInjectData($relation_ptr->{'id'},('roundtrip=no')) );
+                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_not_same_stops', 'yes', 'no', $relation_ptr->{'id'} );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                     $return_code++;
                 } elsif ( $distance > $roundtrip_distance ) {
-                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_yes_far', $roundtrip_distance, OSM::Geo::ConvertMetersToFeet($roundtrip_distance), $distance, OSM::Geo::ConvertMetersToFeet($distance), 'no', printRelationInjectData($relation_ptr->{'id'},('roundtrip=no')) );
+                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_yes_far', $roundtrip_distance, OSM::Geo::ConvertMetersToFeet($roundtrip_distance), $distance, OSM::Geo::ConvertMetersToFeet($distance), 'no', $relation_ptr->{'id'} );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                     $return_code++;
                 } else {
@@ -4653,7 +4653,7 @@ sub analyze_ptv2_route_relation {
                 }
             } else {
                 if ( defined($relation_ptr->{'tag'}->{'roundtrip'}) && $relation_ptr->{'tag'}->{'roundtrip'} ne 'no' ) {
-                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_not_same_stops', html_escape($relation_ptr->{'tag'}->{'roundtrip'}), 'no', printRelationInjectData($relation_ptr->{'id'},('roundtrip=no')) );
+                    my $issue = Ptna::Issue->new( 'ptv2.roundtrip_not_same_stops', html_escape($relation_ptr->{'tag'}->{'roundtrip'}), 'no', $relation_ptr->{'id'} );
                     push @{$relation_ptr->{'__issues__'}}, $issue;
                     $return_code++;
                 }
@@ -8866,43 +8866,6 @@ sub printNodeTemplate {
         }
     } else {
         $val = '';
-    }
-
-    return $val;
-}
-
-
-#############################################################################################
-
-sub printRelationInjectData {
-    my $relation_id            = shift;
-    my @array_of_key_and_value = @_;
-    my $val                    = '';
-
-    if ( $relation_id && $RELATIONS{$relation_id} && scalar(@array_of_key_and_value) > 0 ) {
-        my $link_title = '';
-        my $uri_params = '&addtags=';
-
-        printf STDERR ( "printRelationInjectData(%s, ...)\n", $relation_id )    if ( $debug );
-        $link_title  = sprintf( "%s\n", gettext("Inject") );
-        foreach my $kv ( @array_of_key_and_value ) {
-            $uri_params .= uri_escape_utf8($kv.'|');
-            $kv =~ s/=/' = '/;
-            $link_title .= sprintf( "- '%s'\n", $kv );
-        }
-        $uri_params =~ s/%7c$//i;  # remove uri_escaped '|' from end of string
-        $link_title .= sprintf( gettext( "into relation %s using JOSM" ), $relation_id  );
-        my $html     = ' <a href="http://127.0.0.1:8111/load_object?new_layer=false&relation_members=true&objects=r'
-                     . $relation_id
-                     . $uri_params
-                     . '" target="hiddenIframe" title="'
-                     . html_escape($link_title)
-                     . '"><img src="/img/Inject32.png" alt="'
-                     . html_escape(gettext("Inject data using JOSM"))
-                     . '" height="18" width="18" /></a>';
-        printf STDERR ( "%s\n", $link_title )    if ( $debug );
-        printf STDERR ( "%s\n", $html )    if ( $debug );
-        $val = $html;
     }
 
     return $val;

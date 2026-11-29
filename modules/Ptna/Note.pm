@@ -5,7 +5,7 @@ use warnings;
 
 use Locale::gettext qw();       # 'gettext()' and 'ngettext()' are overwritten in this file, so don't import them
 use Encode;
-use Ptna::Html qw( handle_foreign );
+use Ptna::Html qw( handle_foreign inject_data_link );
 
 
 #############################################################################################
@@ -159,9 +159,10 @@ my %TO_STRING = (
         return sprintf $notes_string, $count;
     },
     'ptv2.roundtrip_unset_same_stops' => sub {
+        my ( $suggested, $relation_id ) = @_;
         my $notes_string  = gettext( q{PTv2 route: 'roundtrip' is not set and the first and the last platform stops are the same.} );
         $notes_string    .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.roundtrip_yes_near' => sub {
         my $notes_string  = gettext( q{PTv2 route: 'roundtrip' = 'yes' and the first and the last platform stops are less than %d metres / %d feet apart (actual distance = %d metres / %d feet).} );
