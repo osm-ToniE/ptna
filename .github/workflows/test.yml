@@ -1,0 +1,32 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: osm-ToniE/gtfs
+          path: gtfs
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cpanminus libdbd-sqlite3-perl libdatetime-perl \
+            libgis-distance-perl libmath-polygon-perl libtext-csv-xs-perl \
+            liburi-perl liblist-moreutils-perl libalgorithm-diff-perl \
+            libjson-pp-perl libxml-parser-perl libdate-calc-perl liblocale-gettext-perl libmediawiki-api-perl sqlite3 zip unzip locales
+          sudo locale-gen en_US.UTF-8
+          sudo cpanm --notest Geo::Parse::OSM
+      - name: Run tests
+        working-directory: test
+        env:
+          LANG: en_US.UTF-8
+        run: |
+          (cd GTFS/Test/files && zip -q gtfs.zip *.txt)
+          PATH="$GITHUB_WORKSPACE/gtfs/bin:$PATH" bash ./run-tests.sh
