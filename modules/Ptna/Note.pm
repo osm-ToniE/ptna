@@ -5,6 +5,7 @@ use warnings;
 
 use Locale::gettext qw();       # 'gettext()' and 'ngettext()' are overwritten in this file, so don't import them
 use Encode;
+use Scalar::Util qw( blessed );
 use Ptna::Html qw( handle_foreign inject_data_link );
 
 
@@ -339,7 +340,23 @@ sub _key_of {
     if ( ref $value eq 'ARRAY' ) {
         return '[' . join( "\x1e", map { _key_of( $_ ) } @{$value} ) . ']';
     }
+    if ( blessed( $value ) && $value->can( 'key' ) ) {
+        return $value->key();
+    }
     return defined $value ? "$value" : '';
+}
+
+# objects which know how to render themselves (Ptna::OsmRef) are converted to text explicitly
+sub _render {
+    my $value = shift;
+
+    if ( ref $value eq 'ARRAY' ) {
+        return [ map { _render( $_ ) } @{$value} ];
+    }
+    if ( blessed( $value ) && $value->can( 'to_string' ) ) {
+        return $value->to_string();
+    }
+    return $value;
 }
 
 
@@ -355,9 +372,9 @@ sub to_string {
 
     my $handler = $TO_STRING{$self->{'codename'}};
     if ( $handler ) {
-        my $notes_string = $handler->( $self->args() );
+        my $notes_string = $handler->( map { _render( $_ ) } $self->args() );
         if ( $self->{'items'} ) {
-            my $items_string = join ', ', @{$self->{'items'}};
+            my $items_string = join ', ', map { _render( $_ ) } @{$self->{'items'}};
             if ( $self->{'remaining'} ) {
                 my $more_string = gettext( '%s: %s and %d more ...' );
                 return sprintf $more_string, $notes_string, $items_string, $self->{'remaining'};
