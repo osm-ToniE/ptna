@@ -193,7 +193,7 @@ GetOptions( 'help'                          =>  \$help,                         
             'coloured-sketchline'           =>  \$coloured_sketchline,          # --coloured-sketchline             force SketchLine to print coloured icons
             'exclude-if-key-value=s@'       =>  \@exclude_if_key_value_opt,     # --exclude-if-key-vallue gtfs:feed=DE-BY-MVV exclude all relations with this key=valeu pair
             'expect-network-long'           =>  \$expect_network_long,          # --expect-network-long             note if 'network' is not long form in general
-            'expect-network-long-as:s'      =>  \$expect_network_long_as,       # --expect-network-long-as="Münchner Verkehrs- und Tarifverbund|Biberger Bürgerbus"
+            'expect-network-long-as:s'      =>  \$expect_network_long_as,       # --expect-network-long-as="Münchner VerkehrsVerbund|Biberger Bürgerbus"
             'expect-network-long-for:s'     =>  \$expect_network_long_for,      # --expect-network-long-for="MVV|BBB"         note if 'network' is not long form for ...
             'expect-network-short'          =>  \$expect_network_short,         # --expect-network-short            note if 'network' is not short form in general
             'expect-network-short-as:s'     =>  \$expect_network_short_as,      # --expect-network-short-as='BOB'
@@ -205,11 +205,11 @@ GetOptions( 'help'                          =>  \$help,                         
             'max-error=i'                   =>  \$max_error,                    # --max-error=10                    limit number of templates printed for identical error messages
             'multiple-ref-type-entries=s'   =>  \$multiple_ref_type_entries,    # --multiple-ref-type-entries=analyze|allow    how to handle multiple "ref;type" in routes-file
             'network-guid=s'                =>  \$network_guid,                 # --network-guid='DE-BY-MVV'
-            'network-long-regex:s'          =>  \$network_long_regex,           # --network-long-regex='Münchner Verkehrs- und Tarifverbund|Grünwald|Bayerische Oberlandbahn'
+            'network-long-regex:s'          =>  \$network_long_regex,           # --network-long-regex='Münchner VerkehrsVerbund|Grünwald|Bayerische Oberlandbahn'
             'network-short-regex:s'         =>  \$network_short_regex,          # --network-short-regex='MVV|BOB'
             'no-additional-navigation'      =>  \$no_additional_navigation,     # --no-additional-navigation
             'nopre'                         =>  \$nopre,                        # --nopre                           CSV data read from GitHub does not include <pre> ... </pre>
-            'operator-regex:s'              =>  \$operator_regex,               # --operator-regex='MVG|Münchner'
+            'operator-regex:s'              =>  \$operator_regex,               # --operator-regex='MVG|Münchner verkehrsgesellschaft'
             'positive-notes'                =>  \$positive_notes,               # --positive-notes                  print positive information for notes, if e.g. something is fulfilled
             'ptv1-compatibility=s'          =>  \$ptv1_compatibility,           # --ptv1-compatibility=no|show|allow    how to handle "highway=bus_stop" in PTv2
             'relaxed-begin-end-for:s'       =>  \$relaxed_begin_end_for,        # --relaxed-begin-end-for=...       for train/tram/light_rail: first/last stop position does not have to be on first/last node of way, but within first/last way
