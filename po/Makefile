@@ -27,6 +27,8 @@ check:
 	@ptna-check-strings.pl --file=../modules/Ptna/Issue.pm
 	@echo "From Ptna::Note.pm"
 	@ptna-check-strings.pl --file=../modules/Ptna/Note.pm
+	@echo "From Ptna::Html.pm"
+	@ptna-check-strings.pl --file=../modules/Ptna/Html.pm
 
 
 up update: $(TEMPLATE)

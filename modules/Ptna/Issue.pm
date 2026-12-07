@@ -5,6 +5,8 @@ use warnings;
 
 use Locale::gettext qw();       # 'gettext()' and 'ngettext()' are overwritten in this file, so don't import them
 use Encode;
+use Scalar::Util qw( blessed );
+use Ptna::Html qw( handle_foreign inject_data_link );
 
 
 #############################################################################################
@@ -33,79 +35,80 @@ sub new {
 my %TO_STRING = (
     'note.tag_value' => sub {
         my ( $tag, $value ) = @_;
-        return sprintf q{'%s' = '%s'}, $tag, $value;
+        return sprintf q{'%s' = '%s'}, handle_foreign( $tag ), handle_foreign( $value );
     },
     'note.tag_url' => sub {
         my ( $tag, $value ) = @_;
-        return sprintf q{'%s' ~ '%s'}, $tag, $value;
+        return sprintf q{'%s' ~ '%s'}, handle_foreign( $tag ), handle_foreign( $value );
     },
     'access.barrier' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access at barrier (%s) without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, q{Route: restricted access at barriers (%s) without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.platform' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access (%s) at platform without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, q{Route: restricted access (%s) at platforms without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.platform_foot' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( 'Route: restricted access (%s) for pedestrians at platform', 'Route: restricted access (%s) for pedestrians at platforms', $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.platform_school_bus' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( 'Route: restricted access (%s) for a school bus at platform', 'Route: restricted access (%s) for a school bus at platforms', $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_busway' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, $busway ) = @_;
         my $issues_string = ngettext( q{Route: incorrect access restriction (%s) to way. Consider tagging as 'busway'='%s'}, q{Route: incorrect access restriction (%s) to ways. Consider tagging as 'busway'='%s'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), handle_foreign( $busway );
     },
     'access.way_designated' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access (%s) to way. Consider tagging as '%s'='yes', '%s'=designated, or ... along with 'motor_vehicle='no'}, q{Route: restricted access (%s) to ways. Consider tagging as '%s'='yes', '%s'=designated, or ... along with 'motor_vehicle='no'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_no_psv' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access (%s) to way without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, q{Route: restricted access (%s) to ways without 'psv'='yes', '%s'='yes', '%s'='designated', or ...}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_no_yes' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: incorrect access restriction (%s) to way. Consider tagging as '%s'='no' and '%s'='yes'}, q{Route: incorrect access restriction (%s) to ways. Consider tagging as '%s'='no' and '%s'='yes'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_psv_included' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access (%s) to way. The key '%s' also includes public transport buses}, q{Route: restricted access (%s) to ways, The key '%s' also includes public transport buses}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_school' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: restricted access ('%s'='school') to way for a route relation not tagged with 'bus'='school'}, q{Route: restricted access ('%s'='school') to ways for a route relation not tagged with 'bus'='school'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'access.way_suspicious_lanes' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, $type, $suffix, $lanes_restriction ) = @_;
         my $issues_string = ngettext( q{Route: suspicious access restriction (%s) to way. Check whether this should be '%s:lanes%s'='%s'}, q{Route: suspicious access restriction (%s) to ways. Check whether this should be '%s:lanes%s'='%s'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), $type, $suffix, handle_foreign( $lanes_restriction );
     },
     'access.way_suspicious_psv' => sub {
-        my ( $count, @args ) = @_;
+        my ( $count, $restriction, @rest ) = @_;
         my $issues_string = ngettext( q{Route: suspicious access restriction (%s) to way. Check whether this should be '%s'='yes' or 'psv'='yes'}, q{Route: suspicious access restriction (%s) to ways. Check whether this should be '%s'='yes' or 'psv'='yes'}, $count );
-        return sprintf $issues_string, @args;
+        return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'colour.missing_hash' => sub {
         my $issues_string = gettext( q{'%s' has unknown value '%s'. Add '#' as first character.} );
         return sprintf $issues_string, @_;
     },
     'colour.unknown_value' => sub {
+        my ( $tag, $value ) = @_;
         my $issues_string = gettext( q{'%s' has unknown value '%s'. Choose one of the 140 well defined HTML/CSS colour names or the HTML Hex colour codes '#...' or '#......'.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $tag, handle_foreign( $value );
     },
     'data.insufficient_nodes' => sub {
         return gettext( 'Error in input data: insufficient data for nodes' );
@@ -128,31 +131,40 @@ my %TO_STRING = (
         return sprintf q{'%s' = '%s': %s}, $tag, $value, gettext( 'The date does not exist' );
     },
     'gtfs.deprecated_key' => sub {
+        my ( $gtfs_key ) = @_;
         my $issues_string = gettext( q{Deprecated GTFS key '%s'. For valid key names, see the} );
         $issues_string .= ' %s';
-        return sprintf $issues_string, @_;
+        my $hint = '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Tags" title="OSM Wiki - GTFS tags">OSM Wiki</a>';
+        return sprintf $issues_string, handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.invalid_feed_code' => sub {
+        my ( $feed_code, $gtfs_key ) = @_;
         my $issues_string = gettext( q{Invalid GTFS feed code ('%s') in GTFS key '%s'. For valid feed codes, see the} );
         $issues_string .= ' %s';
-        return sprintf $issues_string, @_;
+        my $hint = '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#Step_2:_Document_the_feed" title="OSM Wiki - GTFS tags">OSM Wiki</a>';
+        return sprintf $issues_string, handle_foreign( $feed_code ), handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.invalid_key' => sub {
+        my ( $gtfs_key, $wiki_anchor ) = @_;
         my $issues_string = gettext( q{Invalid GTFS key '%s'. For valid key names, see the} );
         $issues_string .= ' %s';
-        return sprintf $issues_string, @_;
+        my $hint = sprintf '<a target="_blank" href="https://wiki.openstreetmap.org/wiki/GTFS#%s" title="OSM Wiki - GTFS tags">OSM Wiki</a>', $wiki_anchor;
+        return sprintf $issues_string, handle_foreign( $gtfs_key ), $hint;
     },
     'gtfs.key_has_feed_suffix' => sub {
+        my ( $gtfs_key ) = @_;
         my $issues_string = gettext( q{Invalid GTFS key '%s'. This key must not have any feed code as suffix.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $gtfs_key );
     },
     'gtfs.mixed_feed_suffix' => sub {
+        my ( $long_key, $short_key ) = @_;
         my $issues_string = gettext( q{Mixed use of GTFS keys with and without feed code as suffix. E.g.: '%s' and '%s'.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $long_key ), handle_foreign( $short_key );
     },
     'gtfs.orphaned_key' => sub {
+        my ( $gtfs_key, $value ) = @_;
         my $issues_string = gettext( q{Orphaned GTFS key '%s' = '%s' with no other GTFS-specific information.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $gtfs_key, handle_foreign( $value );
     },
     'gtfs.problem' => sub {
         my ( $problem ) = @_;
@@ -215,19 +227,22 @@ my %TO_STRING = (
         return gettext( q{'name' is not set} );
     },
     'network.differs_from_master' => sub {
+        my ( $network, $master_network, $relation ) = @_;
         my $issues_string = gettext( q{'network' = '%s' of Route does not fit to 'network' = '%s' of Route-Master: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $network ), handle_foreign( $master_network ), $relation;
     },
     'network.not_set' => sub {
         return gettext( q{'network' is not set} );
     },
     'operator.differs_from_master' => sub {
+        my ( $operator, $master_operator, $relation ) = @_;
         my $issues_string = gettext( q{'operator' = '%s' of Route does not fit to 'operator' = '%s' of Route-Master: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $operator ), handle_foreign( $master_operator ), $relation;
     },
     'operator.irrelevant_value' => sub {
+        my ( $operator, $relation ) = @_;
         my $issues_string = gettext( q{Route has 'operator' = '%s' value which is considered as not relevant: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $operator ), $relation;
     },
     'ptv2.empty_role_no_pt' => sub {
         return gettext( q{PTv2 route: empty 'role' and 'public_transport' is not set on object} );
@@ -357,19 +372,22 @@ my %TO_STRING = (
         return sprintf $issues_string, @args;
     },
     'ptv2.roundtrip_not_same_stops' => sub {
+        my ( $roundtrip, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = '%s' but the first and the last platform stops are not the same.} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $roundtrip, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.roundtrip_same_stops' => sub {
+        my ( $roundtrip, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = '%s' and the first and the last platform stops are the same.} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $roundtrip, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.roundtrip_yes_far' => sub {
+        my ( $metres, $feet, $actual_metres, $actual_feet, $suggested, $relation_id ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'roundtrip' = 'yes' but the first and the last platform stops are more than %d metres / %d feet apart (actual distance = %d metres / %d feet).} );
         $issues_string .= ' ' . gettext( q{Consider setting 'roundtrip' = '%s'} ) . '%s.';
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $metres, $feet, $actual_metres, $actual_feet, $suggested, inject_data_link( $relation_id, "roundtrip=$suggested" );
     },
     'ptv2.start_not_near_first' => sub {
         my $issues_string = gettext( 'PTv2 route: the beginning of the route on the first way (%s) is not near the first platform stop (%s).' );
@@ -380,17 +398,19 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: 'public_transport' = 'stop_position' is not part of way} );
     },
     'ptv2.tag_undefined_for_route' => sub {
+        my ( $public_transport, $relation_id, $is_ptv2 ) = @_;
         my $issues_string = gettext( q{The tag 'public_transport' (='%s') is not defined for 'route_master' and 'route' relations. Do you mean 'public_transport:version'='2'?} );
         $issues_string .= '%s';
-        return sprintf $issues_string, @_;
+        my @tags = $is_ptv2 ? ( 'public_transport=' ) : ( 'public_transport=', 'public_transport:version=2' );
+        return sprintf $issues_string, handle_foreign( $public_transport ), inject_data_link( $relation_id, @tags );
     },
     'ptv2.version_invalid' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{'public_transport:version' is neither '1' nor '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{'public_transport:version' is neither '1' nor '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'ptv2.version_not_2' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{'public_transport:version' is not set to '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{'public_transport:version' is not set to '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'ptv2.way_after_last_stop' => sub {
         my $issues_string = gettext( 'PTv2 route: consider removing the last way of the route from the relation, it is a way after the last stop position: %s' );
@@ -443,8 +463,9 @@ my %TO_STRING = (
         return gettext( q{'ref' is not set} );
     },
     'rel.type_not_route' => sub {
+        my ( $type, $relation ) = @_;
         my $issues_string = gettext( q{'type' = '%s' is not 'route': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $type ), $relation;
     },
     'rel.type_not_set' => sub {
         my $issues_string = gettext( q{'type' tag is not set: %s} );
@@ -467,15 +488,16 @@ my %TO_STRING = (
         return gettext( 'Multiple Routes but no Route-Master' );
     },
     'route.multiple_no_ptv2' => sub {
-        my ( $relation_inject_data ) = @_;
-        return gettext( q{Multiple Routes but 'public_transport:version' is not set to '2'} ) . $relation_inject_data;
+        my ( $relation_id ) = @_;
+        return gettext( q{Multiple Routes but 'public_transport:version' is not set to '2'} ) . inject_data_link( $relation_id, 'public_transport:version=2' );
     },
     'route.multiple_not_in_master' => sub {
         return gettext( 'Multiple Routes but this Route is not a member of any Route-Master' );
     },
     'route.network_differs_master' => sub {
+        my ( $network, $master_network, $relation ) = @_;
         my $issues_string = gettext( q{Route has different 'network' = '%s' than Route-Master 'network' = '%s': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $network ), handle_foreign( $master_network ), $relation;
     },
     'route.no_master' => sub {
         return gettext( 'This Route is not a member of any Route-Master' );
@@ -505,39 +527,43 @@ my %TO_STRING = (
         return gettext( 'Route with only 1 Way' );
     },
     'route.operator_differs_master' => sub {
+        my ( $operator, $master_operator, $relation ) = @_;
         my $issues_string = gettext( q{Route has different 'operator' = '%s' than Route-Master 'operator' = '%s': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $operator ), handle_foreign( $master_operator ), $relation;
     },
     'route.other_section_ref' => sub {
         my $issues_string = gettext( q{Route might be listed with 'ref' = '%s' in a different section or in section 'Not clearly assigned routes' of this analysis: %s} );
         return sprintf $issues_string, @_;
     },
     'route.ref_mismatch' => sub {
+        my ( $members_ref, $relation_template ) = @_;
         my $issues_string = gettext( q{Route has not matching 'ref' = '%s': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $members_ref ), $relation_template;
     },
     'route.tag_not_set' => sub {
         my $issues_string = gettext( q{'route' tag is not set: %s} );
         return sprintf $issues_string, @_;
     },
     'route.type_differs_master' => sub {
+        my ( $route_type, $master_type, $relation ) = @_;
         my $issues_string = gettext( q{Route has different 'route' = '%s' than Route-Master 'route_master' = '%s': %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $route_type ), handle_foreign( $master_type ), $relation;
     },
     'route.type_not_fit_master' => sub {
         my $issues_string = gettext( q{'route' = '%s' of Route does not fit to 'route_master' = '%s' of Route-Master: %s} );
         return sprintf $issues_string, @_;
     },
     'route.value_irrelevant' => sub {
+        my ( $route_type, $relation ) = @_;
         my $issues_string = gettext( q{Route has 'route' = '%s' value which is considered as not relevant: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $route_type ), $relation;
     },
     'stop_ref.lacks_route_ref' => sub {
         my ( $route_ref, $ref, $hint ) = @_;
         my $issues_string = gettext( q{Route: 'route_ref' = '%s' of stop does not include 'ref' = '%s' value of this route} );
         $issues_string .= '%s';
         my $hint_string = $hint ? ' (' . gettext( q{separate multiple values by ';' (semi-colon) without blank} ) . ')' : '';
-        return sprintf $issues_string, $route_ref, $ref, $hint_string;
+        return sprintf $issues_string, handle_foreign( $route_ref ), handle_foreign( $ref ), $hint_string;
     },
     'tag.differs_from_master' => sub {
         my $issues_string = gettext( q{'%s' = '%s' of Route does not fit to '%s' = '%s' of Route-Master: %s} );
@@ -621,7 +647,23 @@ sub _key_of {
     if ( ref $value eq 'ARRAY' ) {
         return '[' . join( "\x1e", map { _key_of( $_ ) } @{$value} ) . ']';
     }
+    if ( blessed( $value ) && $value->can( 'key' ) ) {
+        return $value->key();
+    }
     return defined $value ? "$value" : '';
+}
+
+# objects which know how to render themselves (Ptna::OsmRef) are converted to text explicitly
+sub _render {
+    my $value = shift;
+
+    if ( ref $value eq 'ARRAY' ) {
+        return [ map { _render( $_ ) } @{$value} ];
+    }
+    if ( blessed( $value ) && $value->can( 'to_string' ) ) {
+        return $value->to_string();
+    }
+    return $value;
 }
 
 
@@ -637,9 +679,9 @@ sub to_string {
 
     my $handler = $TO_STRING{$self->{'codename'}};
     if ( $handler ) {
-        my $issues_string = $handler->( $self->args() );
+        my $issues_string = $handler->( map { _render( $_ ) } $self->args() );
         if ( $self->{'items'} ) {
-            my $items_string = join ', ', @{$self->{'items'}};
+            my $items_string = join ', ', map { _render( $_ ) } @{$self->{'items'}};
             if ( $self->{'remaining'} ) {
                 my $more_string = gettext( '%s: %s and %d more ...' );
                 return sprintf $more_string, $issues_string, $items_string, $self->{'remaining'};
