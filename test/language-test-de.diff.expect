@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="de">
+    <head>
+        <title>PTNA - Results</title>
+        <meta charset="utf-8" />
+        <meta name="generator" content="PTNA">
+        <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+        <meta name="keywords" content="OSM Public Transport PTv2">
+        <meta name="description" content="PTNA - Public Transport Network Analysis">
+        <style>
+            #analysis table           { border-width: 1px; border-style: solid; border-collapse: collapse; vertical-align: center; max-width:100%; }
+            #analysis th              { border-width: 1px; border-style: solid; border-collapse: collapse; padding: 0.2em; }
+            #analysis td              { border-width: 1px; border-style: solid; border-collapse: collapse; padding: 0.2em; }
+            #analysis ol              { list-style: none; }
+            #analysis img             { width: 20px; vertical-align: top; }
+            #analysis .tableheaderrow { background-color: #bbbbbb;   }
+            #analysis .sketchline     { background-color: #cccccc;        }
+            #analysis .sketch         { text-align:left;  font-weight: 500; }
+            #analysis .csvinfo        { text-align:right; font-size: 0.8em; }
+            #analysis .ref            { text-align:left; }
+            #analysis .relation       { text-align:left; }
+            #analysis .PTv            { text-align:center; }
+            #analysis .number         { text-align:right; }
+            #analysis .gtfs_feed      { white-space:nowrap; }
+            #analysis .feed_from      { white-space:nowrap; }
+            #analysis .key            { white-space:nowrap; }
+            #analysis .value          { white-space:nowrap; }
+            #analysis .date           { white-space:nowrap; }
+            #analysis .date_from      { white-space:nowrap; }
+            #analysis .attention      { background-color: yellow; font-weight: 500; font-size: 1.2em; }
+            .gtfs-dateold             { text-align:center; background-color: orange; }
+            .gtfs-datenew             { text-align:center; background-color: lightgreen; }
+            .gtfs-dateprevious        { text-align:center; background-color: rgb(128, 128, 255); }
+            .bad-link                 { text-decoration: line-through; background-color: yellow; }
+        </style>
+    <style type='text/css'>
+.diff-old-a {
+  font-size: smaller;
+  color: red;
+}
+
+.diff-new { background-color: yellow; }
+.diff-chg { background-color: lime; }
+.diff-new:before,
+.diff-new:after
+    { content: "\2191" }
+.diff-chg:before, .diff-chg:after
+    { content: "\2195" }
+.diff-old { text-decoration: line-through; background-color: #FBB; }
+.diff-old:before,
+.diff-old:after
+    { content: "\2193" }
+</style>
+<script src="/script/htmldiff-nav-index.js"></script></head>
+    <body>
+<div id="analysis">
+<h1>
+Inhalt
+</h1>
+<ol>
+<li>
+1
+<a href="#hints">
+Hinweise
+</a>
+</li>
+<li>
+2
+<a href="#A2">
+Test
+file
+for
+Read
+Routes
+Data
+</a>
+<ol>
+<li>
+2.1
+<a href="#A2.1">
+Level
+2
+</a>
+<ol>
+<li>
+2.1.1
+<a href="#A2.1.1">
+Level
+3
+</a>
+<ol>
+<li>
+2.1.1.1
+<a href="#A2.1.1.1">
+Level
+4
+</a>
+<ol>
+<li>
+2.1.1.1.1
+<a href="#A2.1.1.1.1">
+Level
+5
+</a>
+<ol>
+<li>
+2.1.1.1.1.1
+<a href="#A2.1.1.1.1.1">
+Level
+6
+</a>
+</li>
+<li>
+2.1.1.1.1.2
+<a href="#A2.1.1.1.1.2">
+Level
+7
+--&gt;
+Level
+6
+</a>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>
+3
+<a href="#networkdetails">
+Details
+zu
+&#039;network&#039;-Werten
+</a>
+<ol>
+<li>
+3.1
+<a href="#considerednetworks">
+Berücksichtigte
+&#039;network&#039;-Werte
+</a>
+</li>
+</ol>
+</li>
+</ol>
+<hr />
+<h1 id="hints">
+1
+Hinweise
+</h1>
+<p>
+Die
+Daten
+werden
+gegebenenfalls
+nur
+aktualisiert,
+wenn
+sich
+das
+Ergebnis
+der
+Analyse
+geändert
+hat.
+</p>
+<p>
+Eine
+Erläuterung
+der
+Fehlertexte
+ist
+in
+der
+Dokumentation
+unter
+'
+<a href='/de/index.php#messages'>
+Meldungen
+</a>
+'
+zu
+finden.
+</p>
+<hr />
+<h1 id="A2">
+2
+Test
+file
+for
+Read
+Routes
+Data
+</h1>
+<h2 id="A2.1">
+2.1
+Level
+2
+</h2>
+<h3 id="A2.1.1">
+2.1.1
+Level
+3
+</h3>
+<h4 id="A2.1.1.1">
+2.1.1.1
+Level
+4
+</h4>
+<h5 id="A2.1.1.1.1">
+2.1.1.1.1
+Level
+5
+</h5>
+<h6 id="A2.1.1.1.1.1">
+2.1.1.1.1.1
+Level
+6
+</h6>
+<h6 id="A2.1.1.1.1.2">
+2.1.1.1.1.2
+Level
+7
+--&gt;
+Level
+6
+</h6>
+<a href="#train_010">
+<span class="foreign" dir="auto">
+010
+</span>
+</a>
+<a href="#bus_201">
+<span class="foreign" dir="auto">
+201
+</span>
+</a>
+<a href="#bus_301">
+<span class="foreign" dir="auto">
+301
+</span>
+</a>
+<a href="#bus_302">
+<span class="foreign" dir="auto">
+302
+</span>
+</a>
+<a href="#bus_401">
+<span class="foreign" dir="auto">
+401
+</span>
+</a>
+<a href="#bus_402">
+<span class="foreign" dir="auto">
+402
+</span>
+</a>
+<a href="#bus_501">
+<span class="foreign" dir="auto">
+501
+</span>
+</a>
+<a href="#bus_502">
+<span class="foreign" dir="auto">
+502
+</span>
+</a>
+<a href="#bus_601">
+<span class="foreign" dir="auto">
+601
+</span>
+</a>
+<a href="#bus_602">
+<span class="foreign" dir="auto">
+602
+</span>
+</a>
+<a href="#bus_603">
+<span class="foreign" dir="auto">
+603
+</span>
+</a>
+<a href="#bus_604">
+<span class="foreign" dir="auto">
+604
+</span>
+</a>
+<a href="#bus_605">
+<span class="foreign" dir="auto">
+605
+</span>
+</a>
+<a href="#bus_606">
+<span class="foreign" dir="auto">
+606
+</span>
+</a>
+<a href="#bus_800">
+<span class="foreign" dir="auto">
+800
+</span>
+</a>
+<a href="#bus_900">
+<span class="foreign" dir="auto">
+900
+</span>
+</a>
+<a href="#bus_901">
+<span class="foreign" dir="auto">
+901
+</span>
+</a>
+<a href="#bus_902">
+<span class="foreign" dir="auto">
+902
+</span>
+</a>
+<a href="#bus_903">
+<span class="foreign" dir="auto">
+903
+</span>
+</a>
+<a href="#bus_904">
+<span class="foreign" dir="auto">
+904
+</span>
+</a>
+<a href="#bus_910">
+<span class="foreign" dir="auto">
+910
+</span>
+</a>
+<a href="#bus_911">
+<span class="foreign" dir="auto">
+911
+</span>
+</a>
+<a href="#bus_912">
+<span class="foreign" dir="auto">
+912
+</span>
+</a>
+<a href="#bus_913">
+<span class="foreign" dir="auto">
+913
+</span>
+</a>
+<a href="#bus_914">
+<span class="foreign" dir="auto">
+914
+</span>
+</a>
+<a href="#bus_915">
+<span class="foreign" dir="auto">
+915
+</span>
+</a>
+<a href="#bus_916">
+<span class="foreign" dir="auto">
+916
+</span>
+</a>
+<a href="#bus_917">
+<span class="foreign" dir="auto">
+917
+</span>
+</a>
+<a href="#bus_919">
+<span class="foreign" dir="auto">
+919
+</span>
+</a>
+<a href="#bus_998_999">
+<span class="foreign" dir="auto">
+998;999
+</span>
+</a>
+</br>
+</br>
+<p>
+simple
+text
+in
+a
+paragraph
+</p>
+<p>
+new
+paragraph
+</p>
+<p>
+simple
+text
+in
+<strong>
+<em>
+strong
+and
+em
+</em>
+</strong>
+er
+and
+<strong>
+<em>
+stronger
+and
+more
+em
+</em>
+</strong>
+</p>
+<p>
+simple
+text
+in
+<strong>
+strong
+</strong>
+er
+and
+<strong>
+stronger
+</strong>
+</p>
+<p>
+simple
+text
+in
+<em>
+em
+</em>
+and
+even
+more
+<em>
+em
+</em>
+</p>
+<p>
+<span class="attention">
+Something
+very
+important
+</span>
+</p>
+<p>
+External
+Link
+with
+alias:
+<a href="https://ptna.openstreetmap.de">
+PTNA
+</a>
+</p>
+<p>
+External
+Link
+without
+alias:
+<a href="https://ptna.openstreetmap.de">
+https://ptna.openstreetmap.de
+</a>
+</p>
+<p>
+OSM-Wiki
+Link
+with
+alias:
+<a href="https://wiki.openstreetmap.org/wiki/M%C3%BCnchen">
+München
+</a>
+</p>
+<p>
+OSM-Wiki
+Link
+without
+alias:
+<a href="https://wiki.openstreetmap.org/wiki/München">
+München
+</a>
+</p>
+<table class="oepnvtable">
+<thead>
+<tr class="tableheaderrow">
+<th class="name" dir="auto">
+Name
+(name=)
+</th>
+<th class="type" dir="auto">
+Typ
+(type=)
+</th>
+<th class="relation" dir="auto">
+Relation
+(id=)
+</th>
+<th class="from" dir="auto">
+Von
+(from=)
+</th>
+<th class="via" dir="auto">
+Über
+(via=)
+</th>
+<th class="to" dir="auto">
+Nach
+(to=)
+</th>
+<th class="PTv" dir="auto">
+PTv
+</th>
+<th class="issues" dir="auto">
+Fehler
+</th>
+<th class="notes" dir="auto">
+Anmerkungen
+</th>
+</tr>
+</thead>
+<tbody>
+<tr id="train_010" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+ICE
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+Hamburg
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+Munich
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+Deutsche Bahn
+</span>
+" data-ref="010" class="sketchline">
+<td class="sketch" dir="auto">
+010
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+ICE
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+Hamburg
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+Munich
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+Deutsche
+Bahn
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'010'
+und
+'route'
+=
+'train'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="100" class="sketchline">
+<td class="sketch" dir="auto">
+100
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+69
+der
+Routen-Daten.
+Inhalt:
+'100'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="200" class="sketchline">
+<td class="sketch" dir="auto">
+200
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+70
+der
+Routen-Daten.
+Inhalt:
+'200;'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_201" data-info="???" data-ref="201" class="sketchline">
+<td class="sketch" dir="auto">
+201
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'201'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+text
+inside
+table
+is
+now
+supported
+</p>
+<table class="oepnvtable">
+<thead>
+<tr class="tableheaderrow">
+<th class="name" dir="auto">
+Name
+(name=)
+</th>
+<th class="type" dir="auto">
+Typ
+(type=)
+</th>
+<th class="relation" dir="auto">
+Relation
+(id=)
+</th>
+<th class="from" dir="auto">
+Von
+(from=)
+</th>
+<th class="via" dir="auto">
+Über
+(via=)
+</th>
+<th class="to" dir="auto">
+Nach
+(to=)
+</th>
+<th class="PTv" dir="auto">
+PTv
+</th>
+<th class="issues" dir="auto">
+Fehler
+</th>
+<th class="notes" dir="auto">
+Anmerkungen
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-info="???" data-ref="300" class="sketchline">
+<td class="sketch" dir="auto">
+300
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+75
+der
+Routen-Daten.
+Inhalt:
+'300;;'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_301" data-info="???" data-ref="301" class="sketchline">
+<td class="sketch" dir="auto">
+301
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'301'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_302" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+" data-ref="302" class="sketchline">
+<td class="sketch" dir="auto">
+302
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'302'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="400" class="sketchline">
+<td class="sketch" dir="auto">
+400
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+78
+der
+Routen-Daten.
+Inhalt:
+'400;;;'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+&nbsp;
+</p>
+<table class="oepnvtable">
+<thead>
+<tr class="tableheaderrow">
+<th class="name" dir="auto">
+Name
+(name=)
+</th>
+<th class="type" dir="auto">
+Typ
+(type=)
+</th>
+<th class="relation" dir="auto">
+Relation
+(id=)
+</th>
+<th class="from" dir="auto">
+Von
+(from=)
+</th>
+<th class="via" dir="auto">
+Über
+(via=)
+</th>
+<th class="to" dir="auto">
+Nach
+(to=)
+</th>
+<th class="PTv" dir="auto">
+PTv
+</th>
+<th class="issues" dir="auto">
+Fehler
+</th>
+<th class="notes" dir="auto">
+Anmerkungen
+</th>
+</tr>
+</thead>
+<tbody>
+<tr id="bus_401" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+" data-ref="401" class="sketchline">
+<td class="sketch" dir="auto">
+401
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'401'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_402" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+" data-ref="402" class="sketchline">
+<td class="sketch" dir="auto">
+402
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'402'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="500" class="sketchline">
+<td class="sketch" dir="auto">
+500
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+82
+der
+Routen-Daten.
+Inhalt:
+'500;;;;'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_501" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+" data-ref="501" class="sketchline">
+<td class="sketch" dir="auto">
+501
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'501'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_502" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+" data-ref="502" class="sketchline">
+<td class="sketch" dir="auto">
+502
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'502'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="600" class="sketchline">
+<td class="sketch" dir="auto">
+600
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+ist
+nicht
+definiert.
+Zeile
+85
+der
+Routen-Daten.
+Inhalt:
+'600;;;;;'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_601" data-info="???" data-ref="601" class="sketchline">
+<td class="sketch" dir="auto">
+601
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'601'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_602" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+" data-ref="602" class="sketchline">
+<td class="sketch" dir="auto">
+602
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'602'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_603" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+" data-ref="603" class="sketchline">
+<td class="sketch" dir="auto">
+603
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'603'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_604" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+" data-ref="604" class="sketchline">
+<td class="sketch" dir="auto">
+604
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'604'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_605" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator
+</span>
+" data-ref="605" class="sketchline">
+<td class="sketch" dir="auto">
+<a href="https://overpass-api.de/api/sketch-line?ref=605&network=network&operator=operator" title="Sketch-Line">
+605
+</a>
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator
+</span>
+</td>
+</tr>
+<tr id="-39096" data-info="-39096" data-ref="605" class="line">
+<td class="name foreign" dir="auto">
+Bus
+605:
+from
+=&gt;
+to
+</td>
+<td class="type foreign" dir="auto">
+route
+</td>
+<td class="relation" dir="auto">
+<img src="/img/Relation.svg" alt="Relation" />
+-39096
+</td>
+<td class="from foreign" dir="auto">
+from
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+to
+</td>
+<td class="PTv foreign" dir="auto">
+2
+</td>
+<td class="issues" dir="auto">
+Route
+ohne
+Way(s)
+<br>
+PTv2
+Route:
+es
+gibt
+keine
+'public_transport'
+=
+'stop_position'
+(Node)
+und
+keine
+'public_transport'
+=
+'platform'
+(Node,
+Way,
+Area
+oder
+Relation)
+</td>
+<td class="notes" dir="auto">
+'network'
+=
+'
+<span class="foreign" dir="auto">
+network
+</span>
+'
+<br>
+<del class="diff-old">'
+operator
+'
+</del>
+<ins class="diff-chg">'operator'
+</ins>
+=
+'
+<span class="foreign" dir="auto">
+operator
+</span>
+'
+</td>
+</tr>
+<tr id="bus_606" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+operator
+</span>
+" data-ref="606" class="sketchline">
+<td class="sketch" dir="auto">
+606
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+operator
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'606'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="700" class="sketchline">
+<td class="sketch" dir="auto">
+700
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fahrzeugtyp
+wird
+nicht
+unterstützt:
+'auto'.
+Zeile
+92
+der
+Routen-Daten.
+Inhalt:
+'700;auto;invalid
+route-type;nowhere;nowhere;noone'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_800" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+<span class=_attention_>
+Neue Buslinie ab 09.12.2018
+</span>
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+nowhere
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+nowhere
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+noone
+</span>
+" data-ref="800" class="sketchline">
+<td class="sketch" dir="auto">
+800
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+<span class="attention">
+Neue
+Buslinie
+ab
+09.12.2018
+</span>
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+nowhere
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+nowhere
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+noone
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'800'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_900" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1;operator2
+</span>
+" data-ref="900" class="sketchline">
+<td class="sketch" dir="auto">
+900
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'900'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_901" data-info="Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1;operator2
+</span>
+" data-ref="901" class="sketchline">
+<td class="sketch" dir="auto">
+901
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'901'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_902" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1;operator2
+</span>
+" data-ref="902" class="sketchline">
+<td class="sketch" dir="auto">
+902
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'902'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_903" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1;operator2
+</span>
+" data-ref="903" class="sketchline">
+<td class="sketch" dir="auto">
+903
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'903'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_904" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+operator1;operator2
+</span>
+" data-ref="904" class="sketchline">
+<td class="sketch" dir="auto">
+904
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'904'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_910" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1; operator2
+</span>
+" data-ref="910" class="sketchline">
+<td class="sketch" dir="auto">
+910
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;
+operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'910'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_911" data-info="Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1; operator2
+</span>
+" data-ref="911" class="sketchline">
+<td class="sketch" dir="auto">
+911
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;
+operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'911'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_912" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Nach: <span class=_foreign_ dir=_auto_>
+to
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1; operator2
+</span>
+" data-ref="912" class="sketchline">
+<td class="sketch" dir="auto">
+912
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Nach:
+<span class="foreign" dir="auto">
+to
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;
+operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'912'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_913" data-info="Kommentar: <span class=_foreign_ dir=_auto_>
+comment
+</span>
+; Von: <span class=_foreign_ dir=_auto_>
+from
+</span>
+; Betreiber: <span class=_foreign_ dir=_auto_>
+operator1; operator2
+</span>
+" data-ref="913" class="sketchline">
+<td class="sketch" dir="auto">
+913
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Kommentar:
+<span class="foreign" dir="auto">
+comment
+</span>
+;
+Von:
+<span class="foreign" dir="auto">
+from
+</span>
+;
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;
+operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'913'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_914" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+operator1; operator2
+</span>
+" data-ref="914" class="sketchline">
+<td class="sketch" dir="auto">
+914
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+operator1;
+operator2
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'914'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_915" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+&#039;Mein Bus&#039; Gmbh
+</span>
+" data-ref="915" class="sketchline">
+<td class="sketch" dir="auto">
+915
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+&#039;Mein
+Bus&#039;
+Gmbh
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'915'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_916" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+&#039;Mein Bus&#039; Gmbh
+</span>
+" data-ref="916" class="sketchline">
+<td class="sketch" dir="auto">
+916
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+&#039;Mein
+Bus&#039;
+Gmbh
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'916'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_917" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+Mein Bus Gmbh
+</span>
+" data-ref="917" class="sketchline">
+<td class="sketch" dir="auto">
+917
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+Mein
+Bus
+Gmbh
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'917'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="Error" class="sketchline">
+<td class="sketch" dir="auto">
+Error
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Error:
+'EIQ
+-
+QUO
+character
+not
+allowed'.
+Die
+CSV-Daten
+enthalten
+Fehler.
+Zeile
+107
+der
+Routen-Daten.
+Inhalt:
+'918;bus;;;;"Mein
+Bus"
+Gmbh'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_919" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+operator&#039;s son
+</span>
+" data-ref="919" class="sketchline">
+<td class="sketch" dir="auto">
+919
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+operator&#039;s
+son
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'919'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+<tr id="bus_998_999" data-info="Betreiber: <span class=_foreign_ dir=_auto_>
+operator
+</span>
+" data-ref="998;999" class="sketchline">
+<td class="sketch" dir="auto">
+998;999
+</td>
+<td class="csvinfo" colspan="8" dir="auto">
+Betreiber:
+<span class="foreign" dir="auto">
+operator
+</span>
+</td>
+</tr>
+<tr data-info="???" data-ref="???" class="line">
+<td class="name foreign" dir="auto">
+</td>
+<td class="type foreign" dir="auto">
+</td>
+<td class="relation" dir="auto">
+</td>
+<td class="from foreign" dir="auto">
+</td>
+<td class="via foreign" dir="auto">
+</td>
+<td class="to foreign" dir="auto">
+</td>
+<td class="PTv foreign" dir="auto">
+</td>
+<td class="issues" dir="auto">
+Fehlende
+Linie
+für
+'ref'
+=
+'998;999'
+und
+'route'
+=
+'bus'
+</td>
+<td class="notes" dir="auto">
+</td>
+</tr>
+</tbody>
+</table>
+<p>
+&nbsp;
+</p>
+<hr />
+<h1 id="networkdetails">
+3
+Details
+zu
+&#039;network&#039;-Werten
+</h1>
+<h2 id="considerednetworks">
+3.1
+Berücksichtigte
+&#039;network&#039;-Werte
+</h2>
+<table class="oepnvtable js-sort-table">
+<thead>
+<tr class="tableheaderrow">
+<th class="network" dir="auto">
+&#x21C5;Verkehrsverbund
+(network=)
+</th>
+<th class="number js-sort-number" dir="auto">
+&#x21C5;Anzahl
+</th>
+<th class="relations" dir="auto">
+&#x21C5;Relationen
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-info="network" data-ref="???" class="line">
+<td class="network foreign" dir="auto">
+network
+</td>
+<td class="number foreign" dir="auto">
+1
+</td>
+<td class="relations" dir="auto">
+<img src="/img/Relation.svg" alt="Relation" />
+'
+<span class="foreign" dir="auto">
+605
+</span>
+'
+-39096
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<iframe style="display:none" id="hiddenIframe" name="hiddenIframe">
+</iframe>
+</body>
+</html>
