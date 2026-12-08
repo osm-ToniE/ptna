@@ -3340,7 +3340,7 @@ sub analyze_relation {
                 if ( $char eq ' ' || $char eq "\r" || $char eq "\n" || $char eq "\t" ) {
                     my $note = Ptna::Note->new( 'tag.whitespace_in_key', $tag, $char, ord($char), $value );
                     push @{$relation_ptr->{'__notes__'}}, $note;
-               } else {
+                } else {
                     my $note = Ptna::Note->new( 'tag.problematic_char_key', $tag, $char, $value );
                     push @{$relation_ptr->{'__notes__'}}, $note;
                 }

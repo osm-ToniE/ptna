@@ -6,7 +6,7 @@ use warnings;
 use Locale::gettext qw();       # 'gettext()' and 'ngettext()' are overwritten in this file, so don't import them
 use Encode;
 use Scalar::Util qw( blessed );
-use Ptna::Html qw( handle_foreign inject_data_link );
+use Ptna::Html qw( html_escape handle_foreign inject_data_link );
 
 
 #############################################################################################
@@ -34,8 +34,9 @@ sub new {
 
 my %TO_STRING = (
     'date.not_iso8601' => sub {
+        my ( $date_tag, $value ) = @_;
         my $notes_string = gettext( q{The value of '%s' (= '%s') should be specified in ISO 8601 format: YYYY-MM-DD} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, $date_tag, html_escape( $value );
     },
     'network.irrelevant_value' => sub {
         my ( $network, $relation ) = @_;
@@ -43,10 +44,12 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $network ), $relation;
     },
     'network.long_form_set' => sub {
-        return gettext( q{'network:long' is long form} );
+        my $notes_string = gettext( q{'network:long' is long form} );
+        return $notes_string;
     },
     'network.matches_long_form' => sub {
-        return gettext( q{'network:long' matches long form} );
+        my $notes_string = gettext( q{'network:long' matches long form} );
+        return $notes_string;
     },
     'network.part_of_master' => sub {
         my ( $network, $master_network, $relation ) = @_;
@@ -82,11 +85,11 @@ my %TO_STRING = (
     },
     'note.tag_url' => sub {
         my ( $tag, $value ) = @_;
-        return sprintf q{'%s' ~ '%s'}, handle_foreign( $tag ), handle_foreign( $value );
+        return sprintf q{'%s' ~ '%s'}, html_escape( $tag ), handle_foreign( $value );
     },
     'note.tag_value' => sub {
         my ( $tag, $value ) = @_;
-        return sprintf q{'%s' = '%s'}, handle_foreign( $tag ), handle_foreign( $value );
+        return sprintf q{'%s' = '%s'}, html_escape( $tag ), handle_foreign( $value );
     },
     'ptv2.from_differs_platform' => sub {
         my ( $value, $link ) = @_;
@@ -99,19 +102,24 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.from_not_set' => sub {
-        return gettext( q{PTv2 route: 'from' is not set} );
+        my $notes_string = gettext( q{PTv2 route: 'from' is not set} );
+        return $notes_string;
     },
     'ptv2.name_deprecated_arrow' => sub {
-        return gettext( q{PTv2 route: 'name' includes deprecated '==&gt;'} );
+        my $notes_string = gettext( q{PTv2 route: 'name' includes deprecated '==&gt;'} );
+        return $notes_string;
     },
     'ptv2.name_deprecated_bidir_arrow' => sub {
-        return gettext( q{PTv2 route: 'name' includes deprecated '&lt;=&gt;'} );
+        my $notes_string = gettext( q{PTv2 route: 'name' includes deprecated '&lt;=&gt;'} );
+        return $notes_string;
     },
     'ptv2.name_form_required' => sub {
-        return gettext( q{PTv2 route: 'name' should (at least) be of the form '... ref ...: from => to'} );
+        my $notes_string = gettext( q{PTv2 route: 'name' should (at least) be of the form '... ref ...: from => to'} );
+        return $notes_string;
     },
     'ptv2.name_form_similar' => sub {
-        return gettext( q{PTv2 route: 'name' should be similar to the form '... ref ...: from => to'} );
+        my $notes_string = gettext( q{PTv2 route: 'name' should be similar to the form '... ref ...: from => to'} );
+        return $notes_string;
     },
     'ptv2.name_from_differs' => sub {
         my ( $from_in_name, $from ) = @_;
@@ -124,7 +132,8 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $from_in_name ), handle_foreign( $from );
     },
     'ptv2.name_identical_other' => sub {
-        return gettext( q{PTv2 route: 'name' of Route is identical to 'name' of other Route(s), consider setting an appropriate 'via' value and include that into 'name'} );
+        my $notes_string = gettext( q{PTv2 route: 'name' of Route is identical to 'name' of other Route(s), consider setting an appropriate 'via' value and include that into 'name'} );
+        return $notes_string;
     },
     'ptv2.name_lacks_value' => sub {
         my ( $ref_string, $tag, $value ) = @_;
@@ -132,10 +141,12 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $ref_string ), handle_foreign( $tag ), handle_foreign( $value );
     },
     'ptv2.name_multi_arrow_no_via' => sub {
-        return gettext( q{PTv2 route: 'name' has more than one '=>' but 'via' is not set} );
+        my $notes_string = gettext( q{PTv2 route: 'name' has more than one '=>' but 'via' is not set} );
+        return $notes_string;
     },
     'ptv2.name_no_via_but_via_set' => sub {
-        return gettext( q{PTv2 route: 'name' has no via-parts but 'via' is set} );
+        my $notes_string = gettext( q{PTv2 route: 'name' has no via-parts but 'via' is set} );
+        return $notes_string;
     },
     'ptv2.name_to_differs' => sub {
         my ( $to_in_name, $to ) = @_;
@@ -148,13 +159,16 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $to_in_name ), handle_foreign( $to );
     },
     'ptv2.no_platform' => sub {
-        return gettext( q{PTv2 route: there is no 'public_transport' = 'platform' (Node, Way, Area or Relation)} );
+        my $notes_string = gettext( q{PTv2 route: there is no 'public_transport' = 'platform' (Node, Way, Area or Relation)} );
+        return $notes_string;
     },
     'ptv2.no_stop' => sub {
-        return gettext( q{PTv2 route: there is no 'public_transport' = 'stop_position' (Node)} );
+        my $notes_string = gettext( q{PTv2 route: there is no 'public_transport' = 'stop_position' (Node)} );
+        return $notes_string;
     },
     'ptv2.ref_not_in_name' => sub {
-        return gettext( q{PTv2 route: 'ref' is not part of 'name'} );
+        my $notes_string = gettext( q{PTv2 route: 'ref' is not part of 'name'} );
+        return $notes_string;
     },
     'ptv2.roundabout_partial' => sub {
         my ( $count ) = @_;
@@ -183,7 +197,8 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.to_not_set' => sub {
-        return gettext( q{PTv2 route: 'to' is not set} );
+        my $notes_string = gettext( q{PTv2 route: 'to' is not set} );
+        return $notes_string;
     },
     'ptv2.via_few_platforms' => sub {
         my $notes_string = gettext( q{PTv2 route: 'via' is set, but there are less than 3 platforms (=%d).} );
@@ -230,10 +245,10 @@ my %TO_STRING = (
         return sprintf $notes_string, handle_foreign( $restriction );
     },
     'route.way_type' => sub {
-        my ( $reason, @args ) = @_;
+        my ( $reason, $service_value ) = @_;
         my $detail = '';
         if ( $reason eq 'suspicious_sub_type' ) {
-            $detail = sprintf q{%s: 'service'='%s'}, gettext( 'suspicious sub-type' ), @args;
+            $detail = sprintf q{%s: 'service'='%s'}, gettext( 'suspicious sub-type' ), html_escape( $service_value );
         }
         my $notes_string = gettext( q{Route: using way type (%s)} );
         return sprintf $notes_string, $detail;
@@ -281,12 +296,14 @@ my %TO_STRING = (
         return sprintf $notes_string, $key, handle_foreign( $value ), $alternative1, $alternative2;
     },
     'tag.problematic_char_key' => sub {
+        my ( $key, $problem_char, $value ) = @_;
         my $notes_string = gettext( q{The tag '%s' includes potentially problematic character '%s' in key. Value of tag: '%s'} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, html_escape( $key ), html_escape( $problem_char ), handle_foreign( $value );
     },
     'tag.whitespace_in_key' => sub {
+        my ( $key, $problem_char, $problem_char_ord, $value ) = @_;
         my $notes_string = gettext( q{The tag '%s' includes whitespace character '%s' (=%#2x) in key. Value of tag: '%s'} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, html_escape( $key ), html_escape( $problem_char ), $problem_char_ord, handle_foreign( $value );
     },
 );
 
