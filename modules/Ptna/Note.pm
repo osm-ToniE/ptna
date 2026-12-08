@@ -89,12 +89,14 @@ my %TO_STRING = (
         return sprintf q{'%s' = '%s'}, handle_foreign( $tag ), handle_foreign( $value );
     },
     'ptv2.from_differs_platform' => sub {
+        my ( $value, $link ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'from' = '%s' is not equal to 'name' of first platform: %s} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.from_mismatch_platform' => sub {
+        my ( $value, $link ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'from' = '%s' does not match 'name' of first platform: %s} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.from_not_set' => sub {
         return gettext( q{PTv2 route: 'from' is not set} );
@@ -171,12 +173,14 @@ my %TO_STRING = (
         return sprintf $notes_string, @_;
     },
     'ptv2.to_differs_platform' => sub {
+        my ( $value, $link ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'to' = '%s' is not equal to 'name' of last platform: %s} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.to_mismatch_platform' => sub {
+        my ( $value, $link ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'to' = '%s' does not match 'name' of last platform: %s} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, handle_foreign( $value ), $link;
     },
     'ptv2.to_not_set' => sub {
         return gettext( q{PTv2 route: 'to' is not set} );
@@ -208,12 +212,14 @@ my %TO_STRING = (
         return sprintf $notes_string, $index_in_name, handle_foreign( $via_part_in_name ), $index, handle_foreign( $via_value );
     },
     'ptv2.via_part_multi_platform' => sub {
+        my ( $via_index, $via_part, $platforms ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'via' is set. %d. via-part ('%s') matches name of more than one platform (platform numbers: %s)} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, $via_index, handle_foreign( $via_part ), $platforms;
     },
     'ptv2.via_part_no_platform' => sub {
+        my ( $via_index, $via_part, $platforms ) = @_;
         my $notes_string = gettext( q{PTv2 route: 'via' is set. %d. via-part ('%s') does not match any platform name.} );
-        return sprintf $notes_string, @_;
+        return sprintf $notes_string, $via_index, handle_foreign( $via_part );
     },
     'route.see_conditional' => sub {
         return sprintf q{%s <a href="#conditional_on_ways">%s</a>}, gettext( q{Route: see} ), gettext( q{Conditional access statements found on ways} );

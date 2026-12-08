@@ -102,8 +102,9 @@ my %TO_STRING = (
         return sprintf $issues_string, handle_foreign( $restriction ), @rest;
     },
     'colour.missing_hash' => sub {
+        my ( $tag, $value ) = @_;
         my $issues_string = gettext( q{'%s' has unknown value '%s'. Add '#' as first character.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $tag, handle_foreign( $value );
     },
     'colour.unknown_value' => sub {
         my ( $tag, $value ) = @_;
@@ -260,8 +261,9 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: empty 'role' for a way object which has 'public_transport'='stop_position' set. For PTv2, 'public_transport'='stop_position' is allow on nodes only} );
     },
     'ptv2.empty_role_unknown_pt' => sub {
+        my ( $string ) = @_;
         my $issues_string = gettext( q{PTv2 route: empty 'role'. Unknown value for 'public_transport' on object (='%s')} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $string );
     },
     'ptv2.end_not_near_last' => sub {
         my $issues_string = gettext( 'PTv2 route: the end of the route on the last way (%s) is not near the last platform stop (%s).' );
@@ -347,24 +349,29 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: 'public_transport' = 'platform' is part of way} );
     },
     'ptv2.role_pt_mismatch' => sub {
+        my ( $role, $pt ) = @_;
         my $issues_string = gettext( q{PTv2 route: mismatch between 'role' = '%s' and 'public_transport' = '%s'} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role ), handle_foreign( $pt );
     },
     'ptv2.role_pt_unset' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'role' = '%s' but 'public_transport' is not set} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.role_pt_unset_but_set' => sub {
+        my ( $role, $pt ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'role' = '%s' and 'public_transport' is not set but '%s' is set} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role ), handle_foreign( $pt );
     },
     'ptv2.role_suggest_platform' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'role' = '%s' and %s: consider setting 'public_transport' = 'platform'} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.role_suggest_stop' => sub {
+        my ( $role, $tag ) = @_;
         my $issues_string = gettext( q{PTv2 route: 'role' = '%s' and %s: consider setting 'public_transport' = 'stop_position'} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role ), handle_foreign( $tag );
     },
     'ptv2.roundabout_twice' => sub {
         my ( $count, @args ) = @_;
@@ -429,24 +436,29 @@ my %TO_STRING = (
         return gettext( q{PTv2 route: incorrect order of 'stop_position', 'platform' and 'way' (stop/platform after way)} );
     },
     'ptv2.wrong_role' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: wrong 'role' = '%s'} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.wrong_role_first_platform' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: wrong 'role' = '%s' for first platform} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.wrong_role_first_stop' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: wrong 'role' = '%s' for first stop} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.wrong_role_last_platform' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: wrong 'role' = '%s' for last platform} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.wrong_role_last_stop' => sub {
+        my ( $role ) = @_;
         my $issues_string = gettext( q{PTv2 route: wrong 'role' = '%s' for last stop} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $role );
     },
     'ptv2.wrong_way_type' => sub {
         my ( $reason, @args ) = @_;
@@ -550,8 +562,9 @@ my %TO_STRING = (
         return sprintf $issues_string, handle_foreign( $route_type ), handle_foreign( $master_type ), $relation;
     },
     'route.type_not_fit_master' => sub {
+        my ( $route_route, $route_route_master, $relation ) = @_;
         my $issues_string = gettext( q{'route' = '%s' of Route does not fit to 'route_master' = '%s' of Route-Master: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $route_route ), handle_foreign( $route_route_master ), $relation;
     },
     'route.value_irrelevant' => sub {
         my ( $route_type, $relation ) = @_;
@@ -566,28 +579,34 @@ my %TO_STRING = (
         return sprintf $issues_string, handle_foreign( $route_ref ), handle_foreign( $ref ), $hint_string;
     },
     'tag.differs_from_master' => sub {
+        my ( $tag1, $value1, $tag2, $value2, $relation ) = @_;
         my $issues_string = gettext( q{'%s' = '%s' of Route does not fit to '%s' = '%s' of Route-Master: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $tag1 ), handle_foreign( $value1 ), handle_foreign( $tag2 ), handle_foreign( $value2 ), $relation;
     },
     'tag.empty_value' => sub {
+        my ( $tag ) = @_;
         my $issues_string = gettext( q{The tag '%s' has an empty value.} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $tag );
     },
     'tag.identical_to_other_route' => sub {
+        my ( $tag1, $value1, $value2 ) = @_;
         my $issues_string = gettext( q{'%s' = '%s' of Route is identical to '%s' of other Route(s)} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $tag1 ), handle_foreign( $value1 ), handle_foreign( $value2 );
     },
     'tag.matches_other_route' => sub {
+        my ( $tag1, $value1, $tag2, $value2 ) = @_;
         my $issues_string = gettext( q{'%s' = '%s' of Route has a match with '%s' = '%s' of other Route(s)} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, handle_foreign( $tag1 ), handle_foreign( $value1 ), handle_foreign( $tag2 ), handle_foreign( $value2 );
     },
     'tag.not_set_but_on_master' => sub {
+        my ( $tag1, $tag2, $value, $relation ) = @_;
         my $issues_string = gettext( q{'%s' of Route is not set but '%s' = '%s' of Route-Master is set: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $tag1, $tag2, handle_foreign( $value ), $relation;
     },
     'tag.set_but_not_on_master' => sub {
+        my ( $tag1, $value, $tag2, $relation ) = @_;
         my $issues_string = gettext( q{'%s' = '%s' of Route is set but '%s' of Route-Master is not set: %s} );
-        return sprintf $issues_string, @_;
+        return sprintf $issues_string, $tag1, handle_foreign( $value ), $tag2, $relation;
     },
 );
 
