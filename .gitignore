@@ -7,6 +7,8 @@
 # ignore save and diff files
 *.save
 *.diff
+*.diff.expect
+*.diff.html
 
 # ignore log files
 *.log
