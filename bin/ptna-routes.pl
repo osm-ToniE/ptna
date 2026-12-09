@@ -422,7 +422,7 @@ my %have_seen_well_known_other_route_types  = ();
 my %have_seen_well_known_network_types      = ();
 my %have_seen_well_known_other_types        = ();
 
-my %PT_relations_with_ref   = ();       # includes "positive" (the ones we are looking for) as well as "negative" (the other ones) route/route_master relations and "skip"ed relations (where 'network' or 'operator' does not fit)
+my %PT_relations_with_ref   = ();       # includes "positive" (the ones we are looking for) as well as "negative" (the other ones) route/route_master relations and "skip"ed relations (where 'network' or 'operator' do not match)
 my %PT_relations_without_ref= ();       # includes any route/route_master relations without 'ref' tag
 my %platform_multipolygon_relations         = ();       # includes type=multipolygon, public_transport=platform  multipolygone relations
 my %suspicious_relations    = ();       # strange relations with suspicious tags, a simple list of Relation-IDs, more details can befound with $RELATIONS{rel-id}

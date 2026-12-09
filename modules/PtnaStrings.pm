@@ -99,7 +99,7 @@ sub InitMessageStrings {
     $MessageHash{$MessageList[$i]->{'message'}}  = $i;
 
     $i++;
-    $MessageList[$i]->{'message'}                = gettext( "'network' = '%s' of Route does not fit to 'network' = '%s' of Route-Master: %s" );
+    $MessageList[$i]->{'message'}                = gettext( "'network' = '%s' of Route does not match 'network' = '%s' of Route-Master: %s" );
     $MessageList[$i]->{'type'}                   = gettext( "Errors" );
     $MessageList[$i]->{'option'}                 = "";
     $MessageList[$i]->{'description'}            = "";
@@ -180,7 +180,7 @@ sub InitMessageStrings {
     $MessageHash{$MessageList[$i]->{'message'}}  = $i;
 
     $i++;
-    $MessageList[$i]->{'message'}                = gettext( "'operator' = '%s' of Route does not fit to 'operator' = '%s' of Route-Master: %s" );
+    $MessageList[$i]->{'message'}                = gettext( "'operator' = '%s' of Route does not match 'operator' = '%s' of Route-Master: %s" );
     $MessageList[$i]->{'type'}                   = gettext( "Errors" );
     $MessageList[$i]->{'option'}                 = "";
     $MessageList[$i]->{'description'}            = "";
@@ -225,7 +225,7 @@ sub InitMessageStrings {
     $MessageHash{$MessageList[$i]->{'message'}}  = $i;
 
     $i++;
-    $MessageList[$i]->{'message'}                = gettext( "'route' = '%s' of Route does not fit to 'route_master' = '%s' of Route-Master: %s" );
+    $MessageList[$i]->{'message'}                = gettext( "'route' = '%s' of Route does not match 'route_master' = '%s' of Route-Master: %s" );
     $MessageList[$i]->{'type'}                   = gettext( "Errors" );
     $MessageList[$i]->{'option'}                 = "";
     $MessageList[$i]->{'description'}            = "";
@@ -1729,7 +1729,7 @@ sub InitMessageStrings {
     $MessageHash{$MessageList[$i]->{'message'}}  = $i;
 
     $i++;
-    $MessageList[$i]->{'message'}                = gettext( "'%s' = '%s' of Route does not fit to '%s' = '%s' of Route-Master: %s" );
+    $MessageList[$i]->{'message'}                = gettext( "'%s' = '%s' of Route does not match '%s' = '%s' of Route-Master: %s" );
     $MessageList[$i]->{'type'}                   = gettext( "Errors" );
     $MessageList[$i]->{'option'}                 = "";
     $MessageList[$i]->{'description'}            = "";

@@ -243,7 +243,7 @@ my %TO_STRING = (
     },
     'network.differs_from_master' => sub {
         my ( $network, $master_network, $relation ) = @_;
-        my $issues_string = gettext( q{'network' = '%s' of Route does not fit to 'network' = '%s' of Route-Master: %s} );
+        my $issues_string = gettext( q{'network' = '%s' of Route does not match 'network' = '%s' of Route-Master: %s} );
         return sprintf $issues_string, handle_foreign( $network ), handle_foreign( $master_network ), $relation;
     },
     'network.not_set' => sub {
@@ -252,7 +252,7 @@ my %TO_STRING = (
     },
     'operator.differs_from_master' => sub {
         my ( $operator, $master_operator, $relation ) = @_;
-        my $issues_string = gettext( q{'operator' = '%s' of Route does not fit to 'operator' = '%s' of Route-Master: %s} );
+        my $issues_string = gettext( q{'operator' = '%s' of Route does not match 'operator' = '%s' of Route-Master: %s} );
         return sprintf $issues_string, handle_foreign( $operator ), handle_foreign( $master_operator ), $relation;
     },
     'operator.irrelevant_value' => sub {
@@ -607,7 +607,7 @@ my %TO_STRING = (
     },
     'route.type_not_fit_master' => sub {
         my ( $route_route, $route_route_master, $relation ) = @_;
-        my $issues_string = gettext( q{'route' = '%s' of Route does not fit to 'route_master' = '%s' of Route-Master: %s} );
+        my $issues_string = gettext( q{'route' = '%s' of Route does not match 'route_master' = '%s' of Route-Master: %s} );
         return sprintf $issues_string, html_escape( $route_route ), html_escape( $route_route_master ), $relation;
     },
     'route.value_irrelevant' => sub {
@@ -624,7 +624,7 @@ my %TO_STRING = (
     },
     'tag.differs_from_master' => sub {
         my ( $tag1, $value1, $tag2, $value2, $relation ) = @_;
-        my $issues_string = gettext( q{'%s' = '%s' of Route does not fit to '%s' = '%s' of Route-Master: %s} );
+        my $issues_string = gettext( q{'%s' = '%s' of Route does not match '%s' = '%s' of Route-Master: %s} );
         return sprintf $issues_string, html_escape( $tag1 ), handle_foreign( $value1 ), html_escape( $tag2 ), handle_foreign( $value2 ), $relation;
     },
     'tag.empty_value' => sub {

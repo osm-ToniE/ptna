@@ -18,7 +18,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ptna 2.0.2\n"
 "Report-Msgid-Bugs-To: osm-ToniE@web.de\n"
-"POT-Creation-Date: 2026-11-28 14:31+0100\n"
+"POT-Creation-Date: 2026-12-09 14:56+0100\n"
 "PO-Revision-Date: 2019-04-05 14:25+0000\n"
 "Last-Translator: ToniE <osm-ToniE@web.de>, 2026\n"
 "Language-Team: French (https://app.transifex.com/jungle-bus/teams/97874/fr/)\n"
@@ -576,34 +576,6 @@ msgid ""
 "of the analysis."
 msgstr ""
 
-msgid "Browse on map"
-msgstr "Parcourir sur la carte"
-
-msgid "Edit in iD"
-msgstr "Modifier avec ID"
-
-msgid "Edit in JOSM"
-msgstr "Modifier avec JOSM"
-
-msgid "Edit in Relatify"
-msgstr "Modifier avec Relatify"
-
-msgid "Show relation on special map"
-msgstr "Montrer la relation sur la carte spéciale"
-
-msgid "Show route details on jungle-bus' unroll page"
-msgstr "Voir les détails de la ligne sur Jungle Bus Unroll "
-
-msgid "Inject"
-msgstr ""
-
-#, perl-format
-msgid "into relation %s using JOSM"
-msgstr ""
-
-msgid "Inject data using JOSM"
-msgstr ""
-
 #, perl-format
 msgid ""
 "'%s' = '%s' includes the separator value ';' (semi-colon) with sourrounding "
@@ -677,7 +649,7 @@ msgstr "L'attribut 'name' n'est pas défini"
 
 #, perl-format
 msgid ""
-"'network' = '%s' of Route does not fit to 'network' = '%s' of Route-Master: "
+"'network' = '%s' of Route does not match 'network' = '%s' of Route-Master: "
 "%s"
 msgstr ""
 "Le réseau 'network' = '%s' de la ligne ne correspond pas au réseau 'network'"
@@ -724,8 +696,8 @@ msgstr "L'attribut 'network:long' correspond à la forme longue"
 
 #, perl-format
 msgid ""
-"'operator' = '%s' of Route does not fit to 'operator' = '%s' of Route-"
-"Master: %s"
+"'operator' = '%s' of Route does not match 'operator' = '%s' of Route-Master:"
+" %s"
 msgstr ""
 "L'opérateur 'operator' = '%s' de la ligne ne correspond pas à l'opérateur "
 "'operator' = '%s' de la ligne maître :  %s"
@@ -744,7 +716,7 @@ msgstr "L'attribut 'ref' n'est pas défini"
 
 #, perl-format
 msgid ""
-"'route' = '%s' of Route does not fit to 'route_master' = '%s' of Route-"
+"'route' = '%s' of Route does not match 'route_master' = '%s' of Route-"
 "Master: %s"
 msgstr ""
 "L'attribut 'route' = '%s' de la ligne ne correspond pas à l'attribut "
@@ -2122,7 +2094,7 @@ msgstr ""
 "d'itinéraires. Contenu : '%s'"
 
 #, perl-format
-msgid "'%s' = '%s' of Route does not fit to '%s' = '%s' of Route-Master: %s"
+msgid "'%s' = '%s' of Route does not match '%s' = '%s' of Route-Master: %s"
 msgstr ""
 "L'attribut '%s' = '%s' de la ligne ne correspond pas à l'attribut '%s' = "
 "'%s' de la ligne maître : %s"
@@ -2591,6 +2563,16 @@ msgstr "ne contient pas de donnée 'shape'"
 msgid "internal error"
 msgstr "erreur interne"
 
+msgid "Inject"
+msgstr ""
+
+#, perl-format
+msgid "into relation %s using JOSM"
+msgstr ""
+
+msgid "Inject data using JOSM"
+msgstr ""
+
 #, perl-format
 msgid "Distance = %d metres / %d feet."
 msgstr "Distance = %d mètres / %d pieds."
@@ -2632,3 +2614,21 @@ msgstr ""
 msgid "(consider creating a 'route_ref' = '%s' tag for the stop)"
 msgstr ""
 "(l'attribut 'route_ref' = '%s' serait peut-être plus adapté pour cet arrêt)"
+
+msgid "Browse on map"
+msgstr "Parcourir sur la carte"
+
+msgid "Edit in iD"
+msgstr "Modifier avec ID"
+
+msgid "Edit in JOSM"
+msgstr "Modifier avec JOSM"
+
+msgid "Edit in Relatify"
+msgstr "Modifier avec Relatify"
+
+msgid "Show relation on special map"
+msgstr "Montrer la relation sur la carte spéciale"
+
+msgid "Show route details on jungle-bus' unroll page"
+msgstr "Voir les détails de la ligne sur Jungle Bus Unroll "
