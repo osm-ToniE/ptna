@@ -26,6 +26,8 @@ then
         fi
     done
 
+    grep ptna-routes.pl *.log | grep -v 'ptna-routes.pl -v'
+
     echo ""
     echo "Tests ended with $ERRORS errors"
     exit $ERRORS
