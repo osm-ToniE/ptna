@@ -494,12 +494,12 @@ my %TO_STRING = (
         return sprintf $issues_string, html_escape( $role );
     },
     'ptv2.wrong_way_type' => sub {
-        my ( $reason, $second ) = @_;
+        my $reason = shift || '';
         my $detail = '';
         if ( $reason eq 'wrong_value' ) {
-            $detail = sprintf q{%s: '%s' = '%s'}, gettext( 'wrong value' ), html_escape( $second );
+            $detail = sprintf q{%s: '%s' = '%s'}, gettext( 'wrong value' ), html_escape( shift ), html_escape( shift );
         } elsif ( $reason eq 'missing_key' ) {
-            $detail = sprintf q{%s: '%s'}, gettext( 'missing key' ), join( ' ' . gettext( 'or' ) . ' ', html_escape( $second ) );
+            $detail = sprintf q{%s: '%s'}, gettext( 'missing key' ), join( ' ' . gettext( 'or' ) . ' ', map { html_escape( $_ ) } @_ );
         }
         my $issues_string = gettext( 'PTv2 route: using wrong way type (%s)' );
         return sprintf $issues_string, $detail;

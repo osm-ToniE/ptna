@@ -5018,14 +5018,14 @@ sub SortRouteWayNodes {
                         #
                         # perfect order for this way: last node of former segment is first node of this way
                         #
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         pop( @sorted_nodes );     # don't add connecting node twice
                         push( @sorted_nodes, @{$WAYS{$current_way_id}->{'chain'}} );
                     } elsif ( $connecting_node_id eq $WAYS{$current_way_id}->{'last_node'} ) {
                         #
                         # not so perfect, but we can take the nodes of this way in reverse order
                         #
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         pop( @sorted_nodes );     # don't add connecting node twice
                         push( @sorted_nodes, reverse(@{$WAYS{$current_way_id}->{'chain'}}) );
                     } else {
@@ -5084,17 +5084,17 @@ sub SortRouteWayNodes {
                             #
                             # perfect order for this way (oneway=yes, junction=roundabout): start at first node of this way
                             #
-                            printf STDERR "SortRouteWayNodes() : handle Nodes of first oneway Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                            printf STDERR "SortRouteWayNodes() : handle Nodes of first oneway Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                             push( @sorted_nodes, @{$WAYS{$current_way_id}->{'chain'}} );
                         } else {
                             #
                             # not so perfect (oneway=-1), but we can take the nodes of this way in reverse order
                             #
-                            printf STDERR "SortRouteWayNodes() : handle Nodes of first oneway Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                            printf STDERR "SortRouteWayNodes() : handle Nodes of first oneway Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                             push( @sorted_nodes, reverse(@{$WAYS{$current_way_id}->{'chain'}}) );
                         }
                         if ( $next_way_id && !isClosedWay($next_way_id) ) {
-                            printf STDERR "SortRouteWayNodes() : call doesWayTraverseRoundAbout() for %s, %s, %s\n", $relation_ptr->{'tag'}->{'name'}, $WAYS{$next_way_id}->{'tag'}->{'name'}, , $WAYS{$current_way_id}->{'tag'}->{'name'}    if ( $debug );
+                            printf STDERR "SortRouteWayNodes() : call doesWayTraverseRoundAbout() for %s, %s, %s\n", $relation_ptr->{'tag'}->{'name'} || '', $WAYS{$next_way_id}->{'tag'}->{'name'} || '', $WAYS{$current_way_id}->{'tag'}->{'name'} || ''    if ( $debug );
                             if ( doesWayTraverseRoundAbout( $relation_ptr, \@{$WAYS{$next_way_id}->{'chain'}}, \@{$WAYS{$current_way_id}->{'chain'}} ) ) {
                                 $relation_ptr->{'number_of_traversed_roundabouts'}++;
                                 $relation_ptr->{'traversed_roundabout'}->{$current_way_id}->{$next_way_id} = 1;
@@ -5148,14 +5148,14 @@ sub SortRouteWayNodes {
                         #
                         # perfect order for this way: last node of this segment is first or last node of next segment
                         #
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of first Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of first Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         push( @sorted_nodes, @{$WAYS{$current_way_id}->{'chain'}} );
                     } elsif ( $WAYS{$current_way_id}->{'first_node'} == $WAYS{$next_way_id}->{'first_node'}   ||
                             $WAYS{$current_way_id}->{'first_node'} == $WAYS{$next_way_id}->{'last_node'}       ) {
                         #
                         # not so perfect, but we can take the nodes of this way in reverse order
                         #
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of first Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of first Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         push( @sorted_nodes, reverse(@{$WAYS{$current_way_id}->{'chain'}}) );
                     } else {
                         #
@@ -5218,14 +5218,14 @@ sub SortRouteWayNodes {
                                 #
                                 # perfect order for this way (oneway=yes, junction=roundabout): last node of former segment is first node of this way
                                 #
-                                printf STDERR "SortRouteWayNodes() : handle Nodes of oneway Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                                printf STDERR "SortRouteWayNodes() : handle Nodes of oneway Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                                 pop( @sorted_nodes );     # don't add connecting node twice
                                 push( @sorted_nodes, @{$WAYS{$current_way_id}->{'chain'}} );
                             } else {
                                 #
                                 # not so perfect (oneway=-1), but we can take the nodes of this way in reverse order
                                 #
-                                printf STDERR "SortRouteWayNodes() : handle Nodes of oneway Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                                printf STDERR "SortRouteWayNodes() : handle Nodes of oneway Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                                 pop( @sorted_nodes );     # don't add connecting node twice
                                 push( @sorted_nodes, reverse(@{$WAYS{$current_way_id}->{'chain'}}) );
                             }
@@ -5264,11 +5264,11 @@ sub SortRouteWayNodes {
                             }
                         }
                     } elsif ( $connecting_node_id eq $WAYS{$current_way_id}->{'first_node'} ) {
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of last, connected Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of last, connected Way %s:\nNodes: %s\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         pop( @sorted_nodes );     # don't add connecting node twice
                         push( @sorted_nodes, @{$WAYS{$current_way_id}->{'chain'}} );
                     } elsif ( $connecting_node_id eq $WAYS{$current_way_id}->{'last_node'} ) {
-                        printf STDERR "SortRouteWayNodes() : handle Nodes of last, connected Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'}, join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
+                        printf STDERR "SortRouteWayNodes() : handle Nodes of last, connected Way %s:\nNodes: reverse( %s )\n", $WAYS{$current_way_id}->{'tag'}->{'name'} || '', join( ', ', @{$WAYS{$current_way_id}->{'chain'}} )     if ( $debug );
                         pop( @sorted_nodes );     # don't add connecting node twice
                         push( @sorted_nodes, reverse(@{$WAYS{$current_way_id}->{'chain'}}) );
                     } else {
@@ -6732,7 +6732,7 @@ sub CheckAccessOnWaysAndNodes {
     my $ret_val      = 0;
     my $more_info    = '';
 
-    if ( $relation_ptr ) {
+    if ( $relation_ptr && $relation_ptr->{'route_type_value'} ) {
         if ( $relation_ptr->{'route_type_value'} ne 'aerialway' &&
              $relation_ptr->{'route_type_value'} ne 'funicular' &&
              $relation_ptr->{'route_type_value'} ne 'monorail'     ) {
@@ -6984,6 +6984,8 @@ sub CheckAccessOnWaysAndNodes {
             }
         }
     }
+
+    return $ret_val;
 }
 
 
