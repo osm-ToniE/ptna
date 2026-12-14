@@ -20,10 +20,11 @@ echo $(date "+%Y-%m-%d %H:%M:%S %Z") "wget retuned $wget_ret"
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(top -bn1 | grep -i '^.CPU')"
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(df | grep 'osm')"
 
-if [ $wget_ret -gt 0 ]
-then
-    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Failure for wget for '$TARGET' from '$BASEURL/$SOURCE': try a second time in 5 minutes"
-    sleep 300
+try_number=2
+while [ $try_number -lt 5 -a $wget_ret -gt 0 ]
+do
+    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Failure for wget for '$TARGET' from '$BASEURL/$SOURCE': try #$try_number in 2 minutes"
+    sleep 120
 
     wget --server-response --read-timeout=1200 --tries=3 --wait=20 --no-verbose --user-agent="PTNA script on https://ptna.openstreetmap.de" -O "$TARGET.part.$$" "$BASEURL/$SOURCE"
 
@@ -32,7 +33,9 @@ then
     echo $(date "+%Y-%m-%d %H:%M:%S %Z") "wget retuned $wget_ret"
     echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(top -bn1 | grep -i '^.CPU')"
     echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(df | grep 'osm')"
-fi
+
+    try_number=$(( $try_number + 1 ))
+done
 
 fsize=$(stat -c '%s' "$TARGET.part.$$")
 if [ "$fsize" -gt 0 ]
