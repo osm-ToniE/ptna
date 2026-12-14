@@ -180,7 +180,7 @@ then
         done
         echo $(date "+%Y-%m-%d %H:%M:%S %Z") "End of list" >> $LOGFILE
 
-        if [ $emptyxml -gt 0 ]
+        if [ $emptyxml -gt 0 - $empty -lt 10 ]
         then
             # this forces also single, sequential execution
             export PTNA_OVERPASS_API_SERVER=""
