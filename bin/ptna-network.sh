@@ -583,7 +583,7 @@ then
                 START_DOWNLOAD=$(date "+%Y-%m-%d %H:%M:%S %Z")
                 start=$(date --utc "+%s")
                 DOWNLOAD_TRIES=1
-                wget $CALL_PARAMS --user-agent="PTNA script on https://ptna.openstreetmap.de" "$OVERPASS_QUERY" -O $OSM_XML_FILE_ABSOLUTE.part.$$
+                wget $CALL_PARAMS --user-agent="PTNA script on https://ptna.openstreetmap.de" --referer="https://ptna.openstreetmap.de" "$OVERPASS_QUERY" -O $OSM_XML_FILE_ABSOLUTE.part.$$
                 wget_ret=$?
                 END_DOWNLOAD=$(date "+%Y-%m-%d %H:%M:%S %Z")
                 stop=$(date --utc "+%s")
@@ -635,7 +635,7 @@ then
                     START_DOWNLOAD=$(date "+%Y-%m-%d %H:%M:%S %Z")
                     start=$(date --utc "+%s")
                     DOWNLOAD_TRIES=2
-                    wget $CALL_PARAMS --user-agent="PTNA script on https://ptna.openstreetmap.de" "$OVERPASS_QUERY" -O $OSM_XML_FILE_ABSOLUTE.part.$$
+                    wget $CALL_PARAMS --user-agent="PTNA script on https://ptna.openstreetmap.de" --referer="https://ptna.openstreetmap.de" "$OVERPASS_QUERY" -O $OSM_XML_FILE_ABSOLUTE.part.$$
                     wget_ret=$?
                     END_DOWNLOAD=$(date "+%Y-%m-%d %H:%M:%S %Z")
                     stop=$(date --utc "+%s")
