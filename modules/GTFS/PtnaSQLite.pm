@@ -571,7 +571,7 @@ sub getRouteIdStatus {
                                                                 WHERE           trips.route_id=?;" );
                         $sth->execute( $route_id );
 
-                    my $min_start = 20500101;
+                    my $min_start = 29991231;
                     my $max_end   = 19700101;
                     my $tms       = 0;
                     my $tme       = 0;
@@ -584,7 +584,7 @@ sub getRouteIdStatus {
                             $max_end   = ($tme > $max_end)   ? $tme : $max_end;
                         }
                     }
-                    if ( $min_start != 20500101 && $max_end != 19700101 ) {
+                    if ( $min_start != 29991231 && $max_end != 19700101 ) {
                         if  ( $today > $max_end ) {
                             @ret_array = ( 'past', expand_date($min_start), expand_date($max_end), gettext("is no longer valid (in the past)") );
                         } elsif ( $today < $min_start ) {
@@ -640,7 +640,7 @@ sub getTripIdStatus {
 
                     my ( $min_start, $max_end ) = _getStartEndDateOfIdenticalTrips( $feed, $release_date, $trip_id );
 
-                    if ( $min_start != 20500101 && $max_end != 19700101 ) {
+                    if ( $min_start != 29991231 && $max_end != 19700101 ) {
                         if  ( $today > $max_end ) {
                             @ret_array = ( 'past', expand_date($min_start), expand_date($max_end), gettext("is no longer valid (in the past)") );
                         } elsif ( $today < $min_start ) {
@@ -713,7 +713,7 @@ sub getShapeIdStatus {
                                                                 WHERE           shape_id=?;" );
                         $sth->execute( $shape_id );
 
-                        my $min_start = 20500101;
+                        my $min_start = 29991231;
                         my $max_end   = 19700101;
                         my $tms       = 0;
                         my $tme       = 0;
@@ -725,7 +725,7 @@ sub getShapeIdStatus {
                                 $max_end   = ($tme > $max_end)   ? $tme : $max_end;
                             }
                         }
-                        if ( $min_start != 20500101 && $max_end != 19700101 ) {
+                        if ( $min_start != 29991231 && $max_end != 19700101 ) {
                             if  ( $today > $max_end ) {
                                 @ret_array = ( 'past', expand_date($min_start), expand_date($max_end), gettext("is no longer valid (in the past)") );
                             } elsif ( $today < $min_start ) {
@@ -765,7 +765,7 @@ sub _getStartEndDateOfIdenticalTrips {
 
     my $name_prefix    = ( $release_date ) ? $feed . '-' . $release_date : $feed;
 
-    my $min_start_date = 20500101;
+    my $min_start_date = 29991231;
     my $max_end_date   = 19700101;
 
     my @row                     = ();
