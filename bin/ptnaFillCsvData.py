@@ -70,10 +70,16 @@ def output_route(route, of, show_hidden_variables):
 
 def parse_filter(filter_string):
     key, op, pattern = re.split(r'(!?[=~><])', filter_string, maxsplit=1)
-    assert op in ['=', '~', '!=', '!~', '>', '<', '>=', '<='], f"Impossible value for op: {op}"
+    assert op in ['=', '~', '!=', '!~', '>', '<'], f"Impossible value for op: {op}"
     if '=' in op:
         # = equality
         f = lambda route: key in route and str(route[key]) == pattern
+    elif '<' in op:
+        # lower
+        f = lambda route: key in route and str(route[key]) < pattern
+    elif '>' in op:
+        # lower
+        f = lambda route: key in route and str(route[key]) > pattern
     else:
         # ~ regex
         pattern = re.compile(pattern)
