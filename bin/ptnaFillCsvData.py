@@ -58,7 +58,7 @@ def format_as_csv(output_line):
     return ';'.join(output_line) + '\n'
 
 def output_route(route, of, show_hidden_variables):
-    csv_fields = ['ref', 'type', 'comment', 'from', 'to', 'operator', 'gtfs_feed', 'route_id', 'gtfs_release_date', 'start_date', 'end_date' ]
+    csv_fields = ['ref', 'type', 'comment', 'from', 'to', 'operator', 'gtfs_feed', 'route_id', 'gtfs_release_date' ]
     output_line = [route.get(key, '') for key in csv_fields]
     # remove empty trailing items
     while not output_line[-1]:
