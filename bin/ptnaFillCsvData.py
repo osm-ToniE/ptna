@@ -76,9 +76,11 @@ def parse_filter(filter_string):
         f = lambda route: key in route and str(route[key]) == pattern
     elif '<' in op:
         # lower
+        print(f"Check {key} {op} {pattern}\n")
         f = lambda route: key in route and str(route[key]) < pattern
     elif '>' in op:
-        # lower
+        # greater
+        print(f"Check {key} {op} {pattern}\n")
         f = lambda route: key in route and str(route[key]) > pattern
     else:
         # ~ regex
