@@ -91,10 +91,10 @@ def create_filters_function(filters):
     for i, f in enumerate(filters):
         # changes here will be visible in the closing @@ as well
 
-        if not re.search('[=~]', f):
+        if not re.search('[=~><]', f):
             # @bus -> @type=bus
             f = f"type={f}"
-        assert re.search('[=~]', f)
+        assert re.search('[=~><]', f)
 
         # @route-id=X-X -> @route_id=X-X
         f = re.split(r'([=~])', f, maxsplit=1)
