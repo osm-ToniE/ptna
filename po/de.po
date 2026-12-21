@@ -13,7 +13,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ptna 2.0.2\n"
 "Report-Msgid-Bugs-To: osm-ToniE@web.de\n"
-"POT-Creation-Date: 2026-12-09 14:56+0100\n"
+"POT-Creation-Date: 2026-12-21 16:35+0100\n"
 "PO-Revision-Date: 2019-04-05 14:25+0000\n"
 "Last-Translator: ToniE <osm-ToniE@web.de>, 2026\n"
 "Language-Team: German (https://app.transifex.com/jungle-bus/teams/97874/de/)\n"
@@ -760,7 +760,7 @@ msgstr ""
 
 #, perl-format
 msgid "Deprecated GTFS key '%s'. For valid key names, see the"
-msgstr ""
+msgstr "Veralteter GTFS-Schlüssel '%s'. Für gültige Schlüssel siehe"
 
 msgid "Error in input data: insufficient data for nodes"
 msgstr "Fehler in den Inputdaten: nicht genügend Daten für Nodes"
@@ -796,7 +796,7 @@ msgstr ""
 
 #, perl-format
 msgid "Invalid GTFS key '%s'. For valid key names, see the"
-msgstr ""
+msgstr "Ungültiger GTFS-Schlüssel '%s'. Für gültige Schlüssel siehe"
 
 #, perl-format
 msgid "Invalid GTFS key '%s'. This key must not have any feed code as suffix."
@@ -833,6 +833,8 @@ msgstr ""
 #, perl-format
 msgid "Orphaned GTFS key '%s' = '%s' with no other GTFS-specific information."
 msgstr ""
+"Verwaister GTFS-Schlüssel '%s' = '%s' ohne weitere GTFS-spezifische "
+"Informationen."
 
 #, perl-format
 msgid "PTv2 route: '%s' is not part of 'name' (derived from '%s' = '%s')"

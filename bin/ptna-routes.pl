@@ -3223,8 +3223,8 @@ sub analyze_relation {
             }
             my $num_short_gtfs_keys = 0;
             my $num_long_gtfs_keys  = 0;
-            my $example_long_gtfs_key = '';
-            my $example_short_gtfs_key = '';
+            my @example_long_gtfs_key = ();
+            my @example_short_gtfs_key = ();
             printf STDERR "relation_ptr->{'gtfs_keys'} = %s\n", Data::Dumper::Dumper($relation_ptr->{'gtfs_keys'})  if ( $debug );
             foreach my $gtfs_key ( sort( keys(%{$relation_ptr->{'gtfs_keys'}}) ) ) {
                 if ( $gtfs_key =~ m/^gtfs:/ ) {
@@ -3246,17 +3246,17 @@ sub analyze_relation {
                                     if ( $third =~ m/^[A-Z][A-Z]-[a-zA-Z0-9_.-]+$/ ||
                                         ($opt_test && $third eq 'GTFS-Test')          ) {
                                         $num_long_gtfs_keys++;
-                                        $example_long_gtfs_key = $gtfs_key;
+                                        push( @example_long_gtfs_key, $gtfs_key );
                                     } else {
                                         my $issue = Ptna::Issue->new( 'gtfs.invalid_feed_code', $third, $gtfs_key );
                                         push @{$relation_ptr->{'__issues__'}}, $issue;
                                     }
                                 }
                                 $num_long_gtfs_keys++;
-                                $example_long_gtfs_key = $gtfs_key;
+                                push( @example_long_gtfs_key, $gtfs_key );
                             } else {
                                 $num_short_gtfs_keys++;
-                                $example_short_gtfs_key = $gtfs_key;
+                                push( @example_short_gtfs_key, $gtfs_key );
                             }
                         }
                         if ( $opt_test && $first eq 'shape_id' ) {
@@ -3284,13 +3284,15 @@ sub analyze_relation {
                 }
             }
             if ( $num_short_gtfs_keys && $num_long_gtfs_keys ) {
-                my $issue = Ptna::Issue->new( 'gtfs.mixed_feed_suffix', $example_long_gtfs_key, $example_short_gtfs_key );
+                my $issue = Ptna::Issue->new( 'gtfs.mixed_feed_suffix', $example_long_gtfs_key[0], $example_short_gtfs_key[0] );
                 push @{$relation_ptr->{'__issues__'}}, $issue;
             } else {
-                if ( $relation_ptr->{'gtfs_keys'}->{'gtfs:release_date'} ) {
-                    if ( $num_short_gtfs_keys == 1 ) {
-                        my $issue = Ptna::Issue->new( 'gtfs.orphaned_key', 'gtfs:release_date', $relation_ptr->{'gtfs_keys'}->{'gtfs:release_date'} );
-                        push @{$relation_ptr->{'__issues__'}}, $issue;
+                if ( $num_short_gtfs_keys == 1 ) {
+                    foreach my $short_key ( @example_short_gtfs_key ) {
+                        if ( $relation_ptr->{'gtfs_keys'}->{$short_key} ) {
+                            my $issue = Ptna::Issue->new( 'gtfs.orphaned_key', $short_key, $relation_ptr->{'gtfs_keys'}->{$short_key} );
+                            push @{$relation_ptr->{'__issues__'}}, $issue;
+                        }
                     }
                 }
             }
