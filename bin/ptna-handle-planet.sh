@@ -113,7 +113,7 @@ then
 
                 if [ $split_ret -eq 0 ]
                 then
-                    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove '$FILTERTARGET', we don't need that any longer"
+                    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove FILTERTARGET = '$FILTERTARGET', we don't need that any longer"
                     rm -f "$FILTERTARGET"
                 fi
             fi

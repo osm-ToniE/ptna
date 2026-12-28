@@ -88,7 +88,7 @@ then
             then
                 #if [ $(echo $FILTERSOURCE | grep -F -c 'planet') -eq 0 ]
                 #then
-                #    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove $FILTERSOURCE"
+                #    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove '$FILTERSOURCE'"
                 #    rm -f $FILTERSOURCE
                 #else
                     echo $(date "+%Y-%m-%d %H:%M:%S %Z") "keep $FILTERSOURCE"

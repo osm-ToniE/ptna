@@ -29,6 +29,7 @@ then
         TMP1="${TARGET%.*}.$$-1.$INPUTFORMAT"
         TMP2="${TARGET%.*}.$$-2.$INPUTFORMAT"
 
+        echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove TMP1 = '$TMP1' TMP2 = '$TMP2'"
         rm -f "$TMP1" "$TMP2"
 
         fsizes=$(stat -c '%s' "$SOURCE")
@@ -112,6 +113,7 @@ then
 
         cp "$TMP2" "$TARGET"
 
+        echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove TMP1 = '$TMP1' TMP2 = '$TMP2'"
         rm -f "$TMP1" "$TMP2"
 
         echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Call 'osmium fileinfo' for '$TARGET'"

@@ -242,6 +242,7 @@ then
             # delete only osm.pbf files which are not shared with other 'network' config settings
             # e.g. delete dedicated DE-BY-MVV.osm.pbf
             # e.g. do not delete shared ile-de-france.osm.pbf, used by FR-IDF-ceat and FR-IDF-cif and ...
+            echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove WORK_LOC/PTNA_EXTRACT_SOURCE = '$WORK_LOC/$PTNA_EXTRACT_SOURCE'"
             rm -f "$WORK_LOC/$PTNA_EXTRACT_SOURCE"
         fi
     fi
@@ -286,6 +287,7 @@ then
             echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Checking for individual 'osmium tags-filter' files ..."
 
             PTNA_EXTRACT_FILE_filtered="$WORK_LOC/$PREFIX-osmium-filtered.$INPUTFORMAT"
+            echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove PTNA_EXTRACT_FILE_filtered = '$PTNA_EXTRACT_FILE_filtered'"
             rm -f "$PTNA_EXTRACT_FILE_filtered"
             if [ -f "$SETTINGS_DIR/osmium-positive-filter.txt" -o -f "$SETTINGS_DIR/osmium-negative-filter.txt" ]
             then
@@ -314,6 +316,7 @@ then
             OSMIUM_MERGE_EXTRACT_OUTPUT="$WORK_LOC/$PREFIX-osmium-merged.osm.$INPUTFORMAT"
             OSMIUM_GETID_ID_FILE="$WORK_LOC/$PREFIX-osmium-getid-id-file.txt"
             OSMIUM_GETID_OUTPUT="$WORK_LOC/$PREFIX-osmium-getid.osm.$INPUTFORMAT"
+            echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove OSMIUM_MERGE_EXTRACT_OUTPUT = '$OSMIUM_MERGE_EXTRACT_OUTPUT'"
             rm -f "$OSMIUM_MERGE_EXTRACT_OUTPUT"
             if [ -n "$PTNA_EXTRACT_GETIDS" ]
             then
@@ -368,9 +371,11 @@ then
                                     echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Size: " $(stat -c '%s' "$OSMIUM_MERGE_EXTRACT_OUTPUT") $OSMIUM_MERGE_EXTRACT_OUTPUT
                                     OSMIUM_CAT_INPUT="$OSMIUM_MERGE_EXTRACT_OUTPUT"
                                 else
+                                    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove OSMIUM_MERGE_EXTRACT_OUTPUT = '$OSMIUM_MERGE_EXTRACT_OUTPUT'"
                                     rm -f $OSMIUM_MERGE_EXTRACT_OUTPUT
                                 fi
                             fi
+                            echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove OSMIUM_GETID_OUTPUT = '$OSMIUM_GETID_OUTPUT'"
                             rm -f $OSMIUM_GETID_OUTPUT
                         else
                             echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Nothing to do: extract file '$PTNA_EXTRACT_PARENT' is not a file or empty"
