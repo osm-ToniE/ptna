@@ -396,7 +396,16 @@ then
 
             osmium_ret=$?
             echo $(date "+%Y-%m-%d %H:%M:%S %Z") "osmium returned $osmium_ret (0 == all OK, 1 == error processing data, 2 == problems with command line arguments)"
-            rm -f $PTNA_EXTRACT_FILE_filtered $OSMIUM_CAT_INPUT
+            echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove PTNA_EXTRACT_FILE_filtered = '$PTNA_EXTRACT_FILE_filtered'"
+            rm -f $PTNA_EXTRACT_FILE_filtered
+            if [ $(echo $OSMIUM_CAT_INPUT | grep -E -c "^$PREFIX") -eq 1 ]
+            then
+                # delete only osm.pbf files which are not shared with other 'network' config settings
+                # e.g. delete dedicated DE-BY-MVV.osm.pbf
+                # e.g. do not delete shared normandie.osm.pbf, used by FR-NOR-TER and FR-NOR-Nomad_Car and ...
+                echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove OSMIUM_CAT_INPUT = '$OSMIUM_CAT_INPUT'"
+                rm -f $OSMIUM_CAT_INPUT
+            fi
 
             #
             # finally, check if the output of the commands exists and has a reasonable size
