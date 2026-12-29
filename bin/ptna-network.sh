@@ -236,8 +236,7 @@ then
     fi
     if [ -n "$PTNA_EXTRACT_SOURCE" ]
     then
-        FILENAME="$(basename $PTNA_EXTRACT_SOURCE)"
-        if [ $(echo $FILENAME | grep -E -c "^$PREFIX") -eq 1 ]
+        if [ $(basename $PTNA_EXTRACT_SOURCE | grep -E -c "^$PREFIX") -eq 1 ]
         then
             # delete only osm.pbf files which are not shared with other 'network' config settings
             # e.g. delete dedicated DE-BY-MVV.osm.pbf
@@ -403,7 +402,7 @@ then
             echo $(date "+%Y-%m-%d %H:%M:%S %Z") "osmium returned $osmium_ret (0 == all OK, 1 == error processing data, 2 == problems with command line arguments)"
             echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove PTNA_EXTRACT_FILE_filtered = '$PTNA_EXTRACT_FILE_filtered'"
             rm -f $PTNA_EXTRACT_FILE_filtered
-            if [ $(echo $OSMIUM_CAT_INPUT | grep -E -c "^$PREFIX") -eq 1 ]
+            if [ $(basename $OSMIUM_CAT_INPUT | grep -E -c "^$PREFIX") -eq 1 ]
             then
                 # delete only osm.pbf files which are not shared with other 'network' config settings
                 # e.g. delete dedicated DE-BY-MVV.osm.pbf
