@@ -23,6 +23,18 @@ PTNA_NETWORKS_LOC="${PTNA_NETWORKS_LOC:=/osm/ptna/ptna-networks}"
 
 PTNA_WORK_LOC="${PTNA_WORK_LOC:=/osm/ptna/work}"
 
+EXECUTION_MUTEX="$PTNA_WORK_LOC/$(basename $0 .sh)-Mutex.lock"
+mkdir $EXECUTION_MUTEX 2> /dev/null
+if [ $? -ne 0 ]
+then
+    LOCKED_AT=$(stat -c "%w" $EXECUTION_MUTEX)
+    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Execution has been locked by another task using MUTEX $EXECUTION_MUTEX, locked at $LOCKED_AT"
+    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "... terminating"
+    exit 99
+fi
+LOCKED_AT=$(stat -c "%w" $EXECUTION_MUTEX)
+echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Execution is now locked using MUTEX $EXECUTION_MUTEX, locked at $LOCKED_AT"
+
 ###############################################################
 #
 # start working for UTC+03, UTC+02, UTC+01 and UTC+00 - covers Africa, Europe, Israel
@@ -76,14 +88,28 @@ done
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(top -bn1 | grep -i '^.CPU')"
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(df | grep 'osm')"
 
-echo $(date "+%Y-%m-%d %H:%M:%S %Z") "removing no longer needed '*.pbf'"
-# africa-filtered.osm.pbf, asia-filtered.osm.pbf and europe-filtered.osm.pbf may be deleted
-for pbf in $(find $PTNA_WORK_LOC -name '*.osm.pbf' | grep -E -v 'planet\.|africa\.|america|asia\.|europe|oceania|russia')
-do
-    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove '$pbf', we don't need that any longer"
-    rm -f "$pbf"
-done
+echo $(date "+%Y-%m-%d %H:%M:%S %Z") "removing no longer needed '*.osm.pbf'"
+
+if [ $(ls -d ptna-cron-*-Mutex.lock 2> /dev/null | wc -l) -gt 1 ]
+then
+    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Other cron job(s) are running, do not delete '*.osm.pbf' files"
+    ls -d ptna-cron-*-Mutex.lock 2> /dev/null | grep -v "$(basename $EXECUTION_MUTEX)"
+else
+    for pbf in $(find $PTNA_WORK_LOC -name '*.osm.pbf' | grep -E -v 'planet\.|africa\.|america\.|asia\.|europe\.|oceania\.|russia\.')
+    do
+        echo $(date "+%Y-%m-%d %H:%M:%S %Z") "remove '$pbf'"
+        rm -f "$pbf"
+    done
+fi
 
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(top -bn1 | grep -i '^.CPU')"
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "$(df | grep 'osm')"
+
+if [ -d "$EXECUTION_MUTEX" ]
+then
+    LOCKED_AT=$(stat -c "%w" $EXECUTION_MUTEX)
+    echo $(date "+%Y-%m-%d %H:%M:%S %Z") "Release MUTEX $EXECUTION_MUTEX, has been locked at $LOCKED_AT"
+    rmdir $EXECUTION_MUTEX
+fi
+
 echo $(date "+%Y-%m-%d %H:%M:%S %Z") "done: $(basename $0)"
